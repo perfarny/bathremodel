@@ -1,0 +1,1271 @@
+{
+  "version": 1,
+  "settings": {
+    "name": "Bathroom remodel",
+    "currency": "USD",
+    "budget": 10000.0,
+    "contingencyMode": "amount",
+    "contingencyValue": 1500.0,
+    "notes": "",
+    "roomLength": "86in",
+    "roomWidth": "82in",
+    "ceilingHeight": "94",
+    "roomNotes": "",
+    "showerLength": "48",
+    "showerWidth": "36",
+    "showerHeight": "80",
+    "showerWalls": {
+      "back": "solid",
+      "left": "solid",
+      "right": "glass-panel",
+      "entry": "glass-panel-door"
+    },
+    "showerNotes": "Entry side: glass door + short fixed glass panel. Door hinges on the left shower wall, swings both ways (in and out), handle side meets the short fixed panel. Glass 3/8 in thick (working assumption, to confirm with fabricator). Plan solid blocking in the left wall at hinge height before KERDI-BOARD goes up."
+  },
+  "costs": [
+    {
+      "id": "cost-1",
+      "description": "Nail protection plates, 30 pcs (Wensilon)",
+      "category": "Other",
+      "vendor": "Amazon (sold by WenSiLong)",
+      "estimate": null,
+      "committed": 17.68,
+      "payments": [
+        {
+          "id": "payment-1",
+          "date": "",
+          "amount": 17.68,
+          "method": "Prime Visa rewards points",
+          "receiptUrl": "",
+          "note": "Paid in full with rewards points; $0.00 charged to card"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-11",
+      "verification": "confirmed",
+      "notes": "$15.99 + $1.69 share of tax. Returnable through Jan 31, 2027."
+    },
+    {
+      "id": "cost-2",
+      "description": "1/2\" PEX-A expansion fittings, 30 pcs (EFIELD)",
+      "category": "Plumbing",
+      "vendor": "Amazon (sold by Efield USA Inc)",
+      "estimate": null,
+      "committed": 29.16,
+      "payments": [
+        {
+          "id": "payment-2",
+          "date": "",
+          "amount": 29.16,
+          "method": "Prime Visa rewards points",
+          "receiptUrl": "",
+          "note": "Paid in full with rewards points; $0.00 charged to card"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-11",
+      "verification": "confirmed",
+      "notes": "$26.38 + $2.78 share of tax. Returnable through Jan 31, 2027."
+    },
+    {
+      "id": "cost-3",
+      "description": "Drywall screws #6 x 1-1/4\", 280 pcs (MR SCREWS)",
+      "category": "Other",
+      "vendor": "Amazon (sold by MR SCREWS)",
+      "estimate": null,
+      "committed": 13.16,
+      "payments": [
+        {
+          "id": "payment-3",
+          "date": "",
+          "amount": 13.16,
+          "method": "Prime Visa + rewards points",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $147.40 points + $416.05 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-12",
+      "verification": "confirmed",
+      "notes": "$11.90 + $1.26 share of tax. Arriving Dec 1."
+    },
+    {
+      "id": "cost-4",
+      "description": "PEX-A expansion rings, 60 x 1/2\" + 30 x 3/4\" (YVSKM)",
+      "category": "Plumbing",
+      "vendor": "Amazon (sold by YVSKM)",
+      "estimate": null,
+      "committed": 31.5,
+      "payments": [
+        {
+          "id": "payment-4",
+          "date": "",
+          "amount": 31.5,
+          "method": "Prime Visa + rewards points",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $147.40 points + $416.05 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-12",
+      "verification": "confirmed",
+      "notes": "$28.49 + $3.01 share of tax. Arriving Dec 1."
+    },
+    {
+      "id": "cost-5",
+      "description": "3/4\" copper press x PEX-A coupling adapters, 5 pcs (EFIELD)",
+      "category": "Plumbing",
+      "vendor": "Amazon (sold by Efield USA Inc)",
+      "estimate": null,
+      "committed": 44.61,
+      "payments": [
+        {
+          "id": "payment-5",
+          "date": "",
+          "amount": 44.61,
+          "method": "Prime Visa + rewards points",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $147.40 points + $416.05 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-12",
+      "verification": "confirmed",
+      "notes": "$40.35 + $4.26 share of tax. Arriving Dec 1."
+    },
+    {
+      "id": "cost-6",
+      "description": "3/4\" PEX-A pipe, blue and red, 2 x 100 ft (EFIELD)",
+      "category": "Plumbing",
+      "vendor": "Amazon (sold by Efield USA Inc)",
+      "estimate": null,
+      "committed": 153.1,
+      "payments": [
+        {
+          "id": "payment-6",
+          "date": "",
+          "amount": 153.1,
+          "method": "Prime Visa + rewards points",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $147.40 points + $416.05 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-12",
+      "verification": "confirmed",
+      "notes": "$138.49 + $14.61 share of tax. Arriving Dec 1."
+    },
+    {
+      "id": "cost-7",
+      "description": "PEX-A expansion tool kit (IWISS)",
+      "category": "Tools",
+      "vendor": "Amazon (sold by iwiss)",
+      "estimate": null,
+      "committed": 176.87,
+      "payments": [
+        {
+          "id": "payment-7",
+          "date": "",
+          "amount": 176.87,
+          "method": "Prime Visa + rewards points",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $147.40 points + $416.05 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-12",
+      "verification": "confirmed",
+      "notes": "$159.99 + $16.88 share of tax. A tool rather than a material. Arriving Dec 1."
+    },
+    {
+      "id": "cost-8",
+      "description": "Toilet outlet box, 1/2\" PEX-A x 3/8\" comp (EFIELD)",
+      "category": "Plumbing",
+      "vendor": "Amazon (sold by Efield USA Inc)",
+      "estimate": null,
+      "committed": 30.95,
+      "payments": [
+        {
+          "id": "payment-8",
+          "date": "",
+          "amount": 30.95,
+          "method": "Prime Visa + rewards points",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $147.40 points + $416.05 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-12",
+      "verification": "confirmed",
+      "notes": "$28.00 + $2.95 share of tax. Arriving Wednesday, Dec 2."
+    },
+    {
+      "id": "cost-9",
+      "description": "Faucet outlet box, 1/2\" PEX-A (EFIELD)",
+      "category": "Plumbing",
+      "vendor": "Amazon (sold by Efield USA Inc)",
+      "estimate": null,
+      "committed": 37.02,
+      "payments": [
+        {
+          "id": "payment-9",
+          "date": "",
+          "amount": 37.02,
+          "method": "Prime Visa + rewards points",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $147.40 points + $416.05 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-12",
+      "verification": "confirmed",
+      "notes": "$33.49 + $3.53 share of tax. Arriving Sunday, Dec 6."
+    },
+    {
+      "id": "cost-10",
+      "description": "3/4\" x 3/4\" x 1/2\" PEX-A tees, 8 pcs (Otoolling)",
+      "category": "Plumbing",
+      "vendor": "Amazon (sold by Huiessa)",
+      "estimate": null,
+      "committed": 24.31,
+      "payments": [
+        {
+          "id": "payment-10",
+          "date": "",
+          "amount": 24.31,
+          "method": "Prime Visa + rewards points",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $147.40 points + $416.05 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-12",
+      "verification": "confirmed",
+      "notes": "$21.99 + $2.32 share of tax. Arriving Dec 1."
+    },
+    {
+      "id": "cost-11",
+      "description": "3/4\" PEX-A fittings combo, 30 pcs (EFIELD)",
+      "category": "Plumbing",
+      "vendor": "Amazon (sold by Efield USA Inc)",
+      "estimate": null,
+      "committed": 51.93,
+      "payments": [
+        {
+          "id": "payment-11",
+          "date": "",
+          "amount": 51.93,
+          "method": "Prime Visa + rewards points",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $147.40 points + $416.05 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-12",
+      "verification": "confirmed",
+      "notes": "$46.97 + $4.96 share of tax. Arriving Dec 1."
+    },
+    {
+      "id": "cost-12",
+      "description": "20V brushless screw gun, model DCF630B (tool only)",
+      "category": "Tools",
+      "vendor": "Lowe's (Rainier)",
+      "estimate": null,
+      "committed": 110.0,
+      "payments": [
+        {
+          "id": "payment-20",
+          "date": "2026-12-01",
+          "amount": 110.0,
+          "method": "",
+          "receiptUrl": "",
+          "note": "Part of Lowe's order: $417.88 paid across the order ($378.00 + $39.88 tax)"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-13",
+      "verification": "confirmed",
+      "notes": "Price $99.50 + $10.50 share of sales tax. Lowe's order total $417.88 ($378.00 + $39.88 tax), tax split across the 3 items by price. Per reported it complete and paid on Dec 1, 2026."
+    },
+    {
+      "id": "cost-13",
+      "description": "20V 5Ah battery 2-pack and charger, model DCB205-2C",
+      "category": "Tools",
+      "vendor": "Lowe's (Rainier)",
+      "estimate": null,
+      "committed": 110.0,
+      "payments": [
+        {
+          "id": "payment-21",
+          "date": "2026-12-01",
+          "amount": 110.0,
+          "method": "",
+          "receiptUrl": "",
+          "note": "Part of Lowe's order: $417.88 paid across the order ($378.00 + $39.88 tax)"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-13",
+      "verification": "confirmed",
+      "notes": "Price $99.50 + $10.50 share of sales tax. Lowe's order total $417.88 ($378.00 + $39.88 tax), tax split across the 3 items by price. Per reported it complete and paid on Dec 1, 2026."
+    },
+    {
+      "id": "cost-14",
+      "description": "20V 3/8\" right-angle cordless drill, model DCD740B (tool only)",
+      "category": "Tools",
+      "vendor": "Lowe's (Rainier)",
+      "estimate": null,
+      "committed": 197.88,
+      "payments": [
+        {
+          "id": "payment-22",
+          "date": "2026-12-01",
+          "amount": 197.88,
+          "method": "",
+          "receiptUrl": "",
+          "note": "Part of Lowe's order: $417.88 paid across the order ($378.00 + $39.88 tax)"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-13",
+      "verification": "confirmed",
+      "notes": "Price $179.00 + $18.88 share of sales tax. Lowe's order total $417.88 ($378.00 + $39.88 tax), tax split across the 3 items by price. Per reported it complete and paid on Dec 1, 2026."
+    },
+    {
+      "id": "cost-15",
+      "description": "Focal 100 IC 6-ST stereo-input in-ceiling speaker",
+      "category": "Audio",
+      "vendor": "Amazon (sold by Grenade Audio)",
+      "estimate": null,
+      "committed": 417.09,
+      "payments": [
+        {
+          "id": "payment-12",
+          "date": "",
+          "amount": 417.09,
+          "method": "Prime Visa",
+          "receiptUrl": "",
+          "note": "Amazon order total $417.09 charged to card"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-14",
+      "verification": "confirmed",
+      "notes": "$377.29 + $39.80 tax. Arriving Dec 4 to Dec 8."
+    },
+    {
+      "id": "cost-16",
+      "description": "Dynamat DynaBox in-ceiling speaker enclosure",
+      "category": "Audio",
+      "vendor": "Amazon (sold by Dynamat)",
+      "estimate": null,
+      "committed": 183.46,
+      "payments": [
+        {
+          "id": "payment-13",
+          "date": "",
+          "amount": 183.46,
+          "method": "Prime Visa",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $1,151.87 charged to card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-15",
+      "verification": "confirmed",
+      "notes": "$165.95 + $17.51 tax share. Delivered Nov 29."
+    },
+    {
+      "id": "cost-17",
+      "description": "Fittes Flush 14.25x14.25\" exhaust fan cover, white",
+      "category": "Ventilation",
+      "vendor": "Amazon (sold by Fittes)",
+      "estimate": null,
+      "committed": 85.12,
+      "payments": [
+        {
+          "id": "payment-14",
+          "date": "",
+          "amount": 85.12,
+          "method": "Prime Visa",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $1,151.87 charged to card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-15",
+      "verification": "confirmed",
+      "notes": "$77.00 + $8.12 tax share. Arriving Nov 30."
+    },
+    {
+      "id": "cost-18",
+      "description": "Sonos Amp (black)",
+      "category": "Audio",
+      "vendor": "Amazon.com",
+      "estimate": null,
+      "committed": 883.29,
+      "payments": [
+        {
+          "id": "payment-15",
+          "date": "",
+          "amount": 883.29,
+          "method": "Prime Visa",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $1,151.87 charged to card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-15",
+      "verification": "confirmed",
+      "notes": "$799.00 (derived from order subtotal; price not shown on the pasted page) + $84.29 tax share. Delivered Nov 29."
+    },
+    {
+      "id": "cost-19",
+      "description": "Panasonic FV-0511VF1 WhisperFit retrofit bath fan",
+      "category": "Ventilation",
+      "vendor": "Amazon (sold by Pattern Professional)",
+      "estimate": null,
+      "committed": 155.86,
+      "payments": [
+        {
+          "id": "payment-16",
+          "date": "",
+          "amount": 155.86,
+          "method": "Prime Visa",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $202.28 charged to card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-16",
+      "verification": "confirmed",
+      "notes": "$140.99 + $14.87 tax share. Delivered Nov 28."
+    },
+    {
+      "id": "cost-20",
+      "description": "Lutron humidity sensor switch MS-HS3G-WH",
+      "category": "Electrical",
+      "vendor": "Amazon",
+      "estimate": null,
+      "committed": 46.42,
+      "payments": [
+        {
+          "id": "payment-17",
+          "date": "",
+          "amount": 46.42,
+          "method": "Prime Visa",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $202.28 charged to card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-16",
+      "verification": "confirmed",
+      "notes": "$41.99 (derived from order subtotal; price not shown on the pasted page) + $4.43 tax share. Delivered Nov 28."
+    },
+    {
+      "id": "cost-21",
+      "description": "SENCTRL 0-100 psi water pressure gauge",
+      "category": "Tools",
+      "vendor": "Amazon (sold by SENCTRL)",
+      "estimate": null,
+      "committed": 15.47,
+      "payments": [
+        {
+          "id": "payment-18",
+          "date": "",
+          "amount": 15.47,
+          "method": "Prime Visa + Amazon gift card",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $12.57 gift card + $16.15 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-17",
+      "verification": "confirmed",
+      "notes": "$13.99 + $1.48 tax share. For water pressure/flow testing before choosing the new toilet. Delivered Nov 28."
+    },
+    {
+      "id": "cost-22",
+      "description": "Hooshing 3/4 GHT to 3/8 compression adapter (for pressure test)",
+      "category": "Tools",
+      "vendor": "Amazon (sold by hooshing)",
+      "estimate": null,
+      "committed": 13.25,
+      "payments": [
+        {
+          "id": "payment-19",
+          "date": "",
+          "amount": 13.25,
+          "method": "Prime Visa + Amazon gift card",
+          "receiptUrl": "",
+          "note": "Part of Amazon order: $12.57 gift card + $16.15 card across the order"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-17",
+      "verification": "confirmed",
+      "notes": "$11.99 + $1.26 tax share. For water pressure/flow testing before choosing the new toilet. Arriving Nov 30."
+    },
+    {
+      "id": "cost-23",
+      "description": "Schluter KERDI-SHOWER-T 36x48 in sloped tray, center drain (KST915/1220BF)",
+      "category": "Waterproofing",
+      "vendor": "Home Depot",
+      "estimate": 162.33,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Schluter-Kerdi-Shower-T-TS-TT-36-in-x-48-in-Sloped-Shower-Tray-KST915-1220BF/309468523",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. Listed price $162.33 seen in web search results Nov 30, 2026; before tax; price and stock vary by store. Kerdi collar included per listing."
+    },
+    {
+      "id": "cost-24",
+      "description": "Schluter KERDI-DRAIN 2 in PVC flange (KD2FLKPVC)",
+      "category": "Plumbing",
+      "vendor": "Home Depot",
+      "estimate": 86.76,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Schluter-Kerdi-Drain-2-in-PVC-Flange-KD2FLKPVC/308308698",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. Listed $86.76 (web search, Nov 30, 2026; before tax). Box includes 4 inside + 2 outside corners, 3/4 in pipe seal and 4-1/2 in mixing valve seal per listing."
+    },
+    {
+      "id": "cost-25",
+      "description": "Schluter KERDI-DRAIN 4 in stainless grate (KD4GRKE)",
+      "category": "Plumbing",
+      "vendor": "Home Depot",
+      "estimate": 61.32,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/b/Flooring-Flooring-Supplies-Flooring-Tools-Floor-Installation-Kits/Schluter/Pick-Up-Today/Kerdi-Drain/N-5yc1vZcduaZ7foZ1z175a5Z1z1ry3u",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. Listed $61.32 (web search, Nov 30, 2026; before tax). Other finishes cost more; finish not chosen."
+    },
+    {
+      "id": "cost-26",
+      "description": "Schluter KERDI-BOARD 1/2 x 32 x 48 in (KB121220812) (x5)",
+      "category": "Waterproofing",
+      "vendor": "Home Depot",
+      "estimate": 215.45,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/b/Flooring-Flooring-Supplies/Same-Day-Delivery/Kerdi-Board/N-5yc1vZcdu0Z1z175cqZ1z1ry5m",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. 5 x $43.09 listed (web search, Nov 30, 2026; before tax). Quantity assumes ~47 sq ft of solid wall (back + left, 80 in high); confirm with actual layout."
+    },
+    {
+      "id": "cost-27",
+      "description": "Schluter KERDI-BOARD screws + washers, 100-pack (KBZS35GT32Z100)",
+      "category": "Waterproofing",
+      "vendor": "Home Depot",
+      "estimate": 30.56,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Schluter-Kerdi-Board-Set-of-100-1-5-8-in-Screws-and-100-1-1-4-in-Washers-Floor-Installation-Kit-for-Accessory-KBZS35GT32Z100/345792725",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. Listed $30.56 (web search, Nov 30, 2026; before tax). 40-pack listed at $14.97 as an alternative."
+    },
+    {
+      "id": "cost-28",
+      "description": "Schluter KERDI-BAND 5 in x 32 ft 10 in (KEBA100/125/10M)",
+      "category": "Waterproofing",
+      "vendor": "Home Depot",
+      "estimate": 43.7,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Kerdi-Band-5-in-x-32-ft-10-in-x-4-mil-Underlayment-Waterproofing-Strip-KEBA100-125-10M/202608379",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. Listed $43.70 (web search, Nov 30, 2026; before tax)."
+    },
+    {
+      "id": "cost-29",
+      "description": "Schluter KERDI-FIX 290 ml bright white (KERDIFIX/BW)",
+      "category": "Waterproofing",
+      "vendor": "Home Depot",
+      "estimate": 29.97,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Schluter-Kerdi-Fix-290-ml-Bright-White-Sealing-Bonding-Compound-KERDIFIX-BW/202608389",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. Listed $29.97 (web search, Nov 30, 2026; before tax)."
+    },
+    {
+      "id": "cost-30",
+      "description": "Schluter KERDI-BOARD-SNLT lighted niche 12 x 20 in (KB12SNLT2WWF)",
+      "category": "Lighting",
+      "vendor": "Home Depot",
+      "estimate": 331.66,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Schluter-Kerdi-Board-SNLT-Shower-Niche-12-in-x-20-in-with-Frame-and-Warm-White-LED-Light-Floor-Installation-Kit-for-Accessory-KB12SNLT2WWF/335431447",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. Listed $331.66 (web search, Nov 30, 2026; before tax). Chosen instead of the requested 12 x 24, which isn't a listed size. Power supply and Liprotec-CW cable sold separately."
+    },
+    {
+      "id": "cost-31",
+      "description": "Schluter Liprotec-ECX LED driver + dimmer (LTECX1W)",
+      "category": "Electrical",
+      "vendor": "Home Depot",
+      "estimate": 252.88,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Schluter-Liprotec-ECX-LED-Driver-and-Dimmer-Switch-LTECX1W/327957997",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. Listed $252.88 (web search, Nov 30, 2026; before tax). Needed for the SNLT niche; Liprotec-CW cable not yet priced. Electrician to confirm wiring."
+    },
+    {
+      "id": "cost-32",
+      "description": "Schluter DECO-SG glass support profile, satin aluminum, 1/2 in channel, 98.5 in (SG100AE12) (x2)",
+      "category": "Tile & surfaces",
+      "vendor": "Home Depot",
+      "estimate": 50.4,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Deco-SG-Satin-Anodized-Aluminum-0-375-in-x-98-5-in-Metal-Tile-Edging-Trim-SG100AE12/315635849",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. For 3/8 in glass (Per's choice Nov 30, 2026): the 1/2 in channel holds glass up to 3/8 in. 2 x $25.20 listed on homedepot.com (web search; before tax). This version suits 3/8 in thick tile; pick the height that matches your tile. If glass changes to 1/2 in, use the 9/16 in channel version (SG100EB15, $90.89 each). Length count is an assumption."
+    },
+    {
+      "id": "cost-33",
+      "description": "Schluter KERDI trowel 1/8 x 1/8 square notch (TRL-KER)",
+      "category": "Tools",
+      "vendor": "Home Depot",
+      "estimate": 41.57,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Schluter-Kerdi-1-8-in-x-1-8-in-Square-Notch-Trowel-TRL-KER/202616928",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. $41.57 seen on a Home Depot listing marked out of stock (web search, Nov 30, 2026); may need another store."
+    },
+    {
+      "id": "cost-34",
+      "description": "Schluter ALL-SET white thin-set, 50 lb (SETA50W) (x2)",
+      "category": "Tile & surfaces",
+      "vendor": "Home Depot",
+      "estimate": 72.94,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Schluter-All-Set-White-50-lbs-Modified-Thin-Set-Mortar-SETA50W/330081868",
+      "sourceId": "source-19",
+      "verification": "unverified",
+      "notes": "Shopping list estimate, not a purchase. 2 x $36.47 listed (web search, Nov 30, 2026; before tax). Only Schluter mortar Home Depot lists; FAST-SET (rapid) not found there. Bag count is an assumption."
+    },
+    {
+      "id": "cost-35",
+      "description": "Wall insulation, 3 interior walls: Owens Corning PINK Next Gen R-13 unfaced 15 x 93 in (E51), 2 bags",
+      "category": "Insulation",
+      "vendor": "Home Depot",
+      "estimate": 181.94,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/Owens-Corning-R-13-Unfaced-Fiberglass-Insulation-Batt-15-in-x-93-in-1-Bag-E51/100320320",
+      "sourceId": "source-21",
+      "verification": "unverified",
+      "notes": "Stand-in for QuietZone PINK Next Gen, which neither Lowe's nor Home Depot lists in the US. 2 x $90.97 online, before tax (Nov 30). Quantity: two 82 in walls + one 86 in wall = 250 in of wall at 16 in on center, about 16 to 18 cavities, one 93 in batt per cavity trimmed to height; 2 bags = 22 batts. Openings, blocking and existing framing in the 1910 walls may change the count."
+    },
+    {
+      "id": "cost-36",
+      "description": "Moisture-resistant drywall: Sheetrock UltraLight Mold Tough 1/2 in 4x8 (5 sheets)",
+      "category": "Drywall",
+      "vendor": "Home Depot",
+      "estimate": 119.4,
+      "committed": null,
+      "payments": [],
+      "cancelled": false,
+      "sourceUrl": "https://www.homedepot.com/p/USG-Sheetrock-Brand-1-2-in-x-4-ft-x-8-ft-USG-Sheetrock-Brand-UltraLight-Mold-Tough-Drywall-Panels-14302111708/203768542",
+      "sourceId": "source-22",
+      "verification": "unverified",
+      "notes": "5 sheets x $23.88 (model 14302111708). Quantity is an estimate: 3 walls (82 + 82 + 86 in) x 94 in ceiling = about 163 sq ft, minus the KERDI-BOARD shower walls (48 + 36 in x 80 in, about 47 sq ft) = about 117 sq ft; 4 sheets plus 1 for waste and the strips above the shower. Buy 6 if the shower walls are not on these 3 walls. Door or window openings would reduce it."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-2",
+      "title": "Enter the overall budget and contingency",
+      "status": "done",
+      "priority": "high",
+      "owner": "",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "",
+      "origin": "suggested",
+      "sourceId": ""
+    },
+    {
+      "id": "task-5",
+      "title": "Get appropriate permits",
+      "status": "todo",
+      "priority": "medium",
+      "owner": "",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "",
+      "origin": "suggested",
+      "sourceId": ""
+    },
+    {
+      "id": "task-6",
+      "title": "Finalize product selections",
+      "status": "todo",
+      "priority": "medium",
+      "owner": "",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "",
+      "origin": "suggested",
+      "sourceId": ""
+    },
+    {
+      "id": "task-9",
+      "title": "Test water pressure and flow",
+      "status": "todo",
+      "priority": "",
+      "owner": "Per",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "Gauge and adapter bought for this (see the pressure gauge receipt). Results feed the toilet choice.",
+      "origin": "user",
+      "sourceId": "source-17"
+    },
+    {
+      "id": "task-10",
+      "title": "Choose the new toilet",
+      "status": "todo",
+      "priority": "",
+      "owner": "Per",
+      "due": "",
+      "dependsOn": [
+        "task-9"
+      ],
+      "blocker": "",
+      "notes": "Waits on the water pressure and flow test.",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-11",
+      "title": "Cut out all flooring",
+      "status": "todo",
+      "priority": "high",
+      "owner": "Per",
+      "due": "",
+      "dependsOn": [
+        "task-12"
+      ],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-12",
+      "title": "Remove bump out wall",
+      "status": "todo",
+      "priority": "high",
+      "owner": "Per",
+      "due": "",
+      "dependsOn": [
+        "task-13"
+      ],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-13",
+      "title": "Move electrical in bump out",
+      "status": "todo",
+      "priority": "high",
+      "owner": "Per",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-14",
+      "title": "Reroute plumbing",
+      "status": "todo",
+      "priority": "high",
+      "owner": "Per",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-15",
+      "title": "Sister joists",
+      "status": "todo",
+      "priority": "high",
+      "owner": "",
+      "due": "",
+      "dependsOn": [
+        "task-14"
+      ],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-16",
+      "title": "Add additional joists",
+      "status": "todo",
+      "priority": "medium",
+      "owner": "",
+      "due": "",
+      "dependsOn": [
+        "task-15"
+      ],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-17",
+      "title": "Reroute HDMI cables",
+      "status": "todo",
+      "priority": "medium",
+      "owner": "",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-18",
+      "title": "Add electrical outlet in closet",
+      "status": "todo",
+      "priority": "medium",
+      "owner": "",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-19",
+      "title": "Remove ceiling drywall",
+      "status": "todo",
+      "priority": "high",
+      "owner": "",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-20",
+      "title": "Put in blocking for fan",
+      "status": "todo",
+      "priority": "medium",
+      "owner": "",
+      "due": "",
+      "dependsOn": [
+        "task-19"
+      ],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    },
+    {
+      "id": "task-21",
+      "title": "Reroute venting behind 4x4",
+      "status": "todo",
+      "priority": "medium",
+      "owner": "",
+      "due": "",
+      "dependsOn": [],
+      "blocker": "",
+      "notes": "",
+      "origin": "user",
+      "sourceId": ""
+    }
+  ],
+  "decisions": [
+    {
+      "id": "decision-1",
+      "kind": "decision",
+      "topic": "Floor leveling (1910 structure)",
+      "question": "Was an approach discussed or chosen for the uneven floor?",
+      "status": "confirmed",
+      "alternatives": "Floor leveler\nRemove one layer of flooring\nRemove all flooring",
+      "choice": "Remove all flooring",
+      "product": "",
+      "vendor": "",
+      "productUrl": "",
+      "rationale": "variance of up to 1 3/4\" is too much for leveler. Going to start over.",
+      "decidedBy": "Per",
+      "decidedOn": "2026-11-28",
+      "sourceIds": []
+    },
+    {
+      "id": "decision-2",
+      "kind": "decision",
+      "topic": "Color and finish palette",
+      "question": "Concept images explored several palettes (dusty blue, forest green, sage with black, brass or nickel, terracotta). Was one chosen?",
+      "status": "unverified-topic",
+      "alternatives": "",
+      "choice": "",
+      "product": "",
+      "vendor": "",
+      "productUrl": "",
+      "rationale": "",
+      "decidedBy": "",
+      "decidedOn": "",
+      "sourceIds": []
+    },
+    {
+      "id": "decision-3",
+      "kind": "decision",
+      "topic": "Shower configuration",
+      "question": "What shower layout was discussed, and is it decided?",
+      "status": "confirmed",
+      "alternatives": "",
+      "choice": "Curbless 48 x 36 in on full Schluter tray; back + left walls solid; right fixed glass; entry: two-way door hinged on left wall + short fixed panel; 3/8 in glass",
+      "product": "",
+      "vendor": "",
+      "productUrl": "",
+      "rationale": "From Per's Room & shower card (saved Nov 30, 2026) and his Nov 30 chat messages. Layout: back and left walls solid (tiled); right side fixed glass panel; entry side glass door + short fixed glass panel. Door hinges on the left shower wall, swings both ways (in and out), and its handle side meets the short fixed panel. Glass 3/8 in thick (working assumption; changed from 1/2 in on Nov 30 as the common frameless standard). Tile/glass height 80 in. Still open: confirm glass thickness, hinge rating and hinge blocking in the left wall with the fabricator; who makes the glass (separate topic).",
+      "decidedBy": "Per",
+      "decidedOn": "2026-11-30",
+      "sourceIds": [
+        "source-18"
+      ]
+    },
+    {
+      "id": "decision-4",
+      "kind": "decision",
+      "topic": "Waterproofing system",
+      "question": "A Schluter system was mentioned in a search summary. Was it chosen, or only considered?",
+      "status": "confirmed",
+      "alternatives": "",
+      "choice": "Schluter shower system: KERDI-BOARD walls + KERDI-SHOWER-T 36 x 48 in full tray (curbless), KERDI-DRAIN, DECO-SG glass rail, KERDI-BOARD-SNLT lighted niche",
+      "product": "Schluter KERDI-SHOWER-T 36 x 48 in sloped tray (KST915/1220BF) + KERDI-BOARD 1/2 in",
+      "vendor": "Home Depot",
+      "productUrl": "https://www.homedepot.com/p/Schluter-Kerdi-Shower-T-TS-TT-36-in-x-48-in-Sloped-Shower-Tray-KST915-1220BF/309468523",
+      "rationale": "Per's decision in Copilot chat, Nov 30, 2026. Full shopping list (12 items, Home Depot, about $1,380 before tax) is in Costs as estimates, linked to the Home Depot price check source. Niche: 12 x 20 in chosen because Schluter doesn't list 12 x 24. Thin-set: ALL-SET (Home Depot doesn't list FAST-SET). Glass rail: DECO-SG 1/2 in channel (SG100AE12) for 3/8 in glass. Still open: Liprotec-CW cable price; confirm glass thickness and tile thickness (sets rail height); trowel is out of stock online.",
+      "decidedBy": "Per",
+      "decidedOn": "2026-11-30",
+      "sourceIds": [
+        "source-18",
+        "source-19"
+      ]
+    },
+    {
+      "id": "decision-6",
+      "kind": "decision",
+      "topic": "Fixtures",
+      "question": "Which fixtures, if any, were discussed or selected?",
+      "status": "unverified-topic",
+      "alternatives": "",
+      "choice": "",
+      "product": "",
+      "vendor": "",
+      "productUrl": "",
+      "rationale": "",
+      "decidedBy": "",
+      "decidedOn": "",
+      "sourceIds": []
+    },
+    {
+      "id": "decision-7",
+      "kind": "decision",
+      "topic": "Insulation",
+      "question": "What was discussed about insulation?",
+      "status": "dropped",
+      "alternatives": "Need to determine which insulation to use",
+      "choice": "Owens Sound",
+      "product": "",
+      "vendor": "",
+      "productUrl": "",
+      "rationale": "Closed by Per on Nov 30, 2026: replaced by the \"Wall insulation\" decision (QuietZone PINK Next Gen in 3 interior walls).",
+      "decidedBy": "",
+      "decidedOn": "",
+      "sourceIds": []
+    },
+    {
+      "id": "decision-8",
+      "kind": "decision",
+      "topic": "Audio",
+      "question": "What was discussed about audio in the bathroom?",
+      "status": "unverified-topic",
+      "alternatives": "",
+      "choice": "",
+      "product": "",
+      "vendor": "",
+      "productUrl": "",
+      "rationale": "",
+      "decidedBy": "",
+      "decidedOn": "",
+      "sourceIds": []
+    },
+    {
+      "id": "decision-9",
+      "kind": "decision",
+      "topic": "Shower glass fabricator / installer",
+      "question": "Who will measure, make and install the shower glass (right fixed panel, entry panel and two-way door)?",
+      "status": "open",
+      "alternatives": "",
+      "choice": "",
+      "product": "",
+      "vendor": "",
+      "productUrl": "",
+      "rationale": "Raised Nov 30, 2026. Glass is planned as 3/8 in (working assumption) set in a Schluter DECO-SG rail; the fabricator should confirm thickness, hinge rating for an 80 in tall door that swings both ways, where blocking is needed in the left wall, and when to measure (typically after tile).",
+      "decidedBy": "",
+      "decidedOn": "",
+      "sourceIds": [
+        "source-18"
+      ]
+    },
+    {
+      "id": "decision-10",
+      "kind": "product",
+      "topic": "Drywall",
+      "question": "What drywall goes on the walls outside the KERDI-BOARD shower area?",
+      "status": "confirmed",
+      "alternatives": "Standard 1/2 in drywall (cheaper, not moisture-resistant)\nPurple / mold-resistant boards from other brands",
+      "choice": "1/2 in moisture-resistant drywall on the 3 insulated walls wherever there is no KERDI-BOARD",
+      "product": "USG Sheetrock UltraLight Mold Tough 1/2 in x 4 ft x 8 ft (14302111708)",
+      "vendor": "Home Depot",
+      "productUrl": "https://www.homedepot.com/p/USG-Sheetrock-Brand-1-2-in-x-4-ft-x-8-ft-USG-Sheetrock-Brand-UltraLight-Mold-Tough-Drywall-Panels-14302111708/203768542",
+      "rationale": "Per, Copilot chat Nov 30, 2026: 1/2 in drywall, moisture-resistant where there is no KERDI-BOARD, on the same 3 walls as the insulation. Estimate of 5 sheets is in Costs. Not for use as a shower tile backer (KERDI-BOARD covers the shower). Open: confirm sheet count once door and window openings are measured. Per asked Nov 30 whether plastic sheeting is needed: general guidance (unverified for this house) is no on interior walls and not behind KERDI-BOARD, which is itself a vapor retarder; confirm with the permit inspector.",
+      "decidedBy": "Per",
+      "decidedOn": "2026-11-30",
+      "sourceIds": [
+        "source-22"
+      ]
+    },
+    {
+      "id": "decision-11",
+      "kind": "product",
+      "topic": "Wall insulation",
+      "question": "Which insulation goes in the walls, and where?",
+      "status": "confirmed",
+      "alternatives": "QuietZone PINK Next Gen (chosen)\nPINK Next Gen R-13 unfaced (Home Depot E51) - stand-in priced in Costs\nPINK Next Gen R-15 unfaced (Lowe's 1245288)\nROCKWOOL Safe'n'Sound (Lowe's)",
+      "choice": "Owens Corning QuietZone PINK Next Gen acoustic batts in 3 interior walls (both 82 in walls + one 86 in wall), 16 in on center",
+      "product": "Owens Corning QuietZone PINK Next Gen (2x4 wall batts)",
+      "vendor": "Home Depot",
+      "productUrl": "https://www.owenscorning.com/en-ca/insulation/products/quietzone-next-gen",
+      "rationale": "Per's choice in Copilot chat, Nov 30, 2026. Walls are all interior. Still open: QuietZone PINK Next Gen was not found at Lowe's or Home Depot in the US (it is listed by Owens Corning Canada). Costs has a stand-in estimate for standard PINK Next Gen R-13 unfaced from Home Depot (2 bags, $181.94) until a QuietZone source is found; replace it when you buy.",
+      "decidedBy": "Per",
+      "decidedOn": "2026-11-30",
+      "sourceIds": [
+        "source-20",
+        "source-21"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-11",
+      "title": "Amazon order receipt: nail plates and PEX-A fittings",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Pasted by Per on Nov 30; delivered Nov 30 (order date not shown)",
+      "excerpt": "Wensilon (30 pcs) Zinc 1.5x3 in 16-gauge nail protection plates, sold by WenSiLong: $15.99\nEFIELD 30-piece 1/2\" PPSU PEX-A expansion fittings combo (tee, elbow, coupling, 10 each), ASTM F1960, sold by Efield USA Inc: $26.38\nItem(s) subtotal: $42.37\nShipping & handling: $2.99, free shipping: -$2.99\nTotal before tax: $42.37\nEstimated tax: $4.47\nRewards points: -$46.84\nGrand total charged: $0.00\nReturn or replace: eligible through Jan 31, 2027",
+      "notes": "Shipping address and card number were left out on purpose. Tax was split between the two items in proportion to price ($1.69 and $2.78).",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-12",
+      "title": "Amazon order receipt: PEX-A pipe, fittings, tool kit and outlet boxes",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Pasted by Per on Nov 30; not yet delivered (arriving Dec 1 to Dec 6)",
+      "excerpt": "MR SCREWS #6 x 1-1/4\" drywall screws, 280 pcs: $11.90\nYVSKM PEX-A expansion rings, 60 x 1/2\" + 30 x 3/4\": $28.49\nEFIELD 3/4\" copper press x PEX-A coupling adapter, 5 pcs: $40.35\nEFIELD PEX-A pipe, blue & red, 3/4\" 2 x 100 ft: $138.49\nIWISS PEX-A expansion tool kit: $159.99\nEFIELD toilet outlet box, 1/2\" PEX-A x 3/8\" OD comp: $28.00 (arriving Wednesday)\nEFIELD faucet outlet box, 1/2\" PEX-A: $33.49 (arriving Sunday)\nOtoolling 3/4\" x 3/4\" x 1/2\" PEX-A tee, 8 pack (sold by Huiessa): $21.99\nEFIELD 3/4\" PPSU PEX-A fittings combo, 30 pcs: $46.97\nItem(s) subtotal: $509.67\nShipping: $0.00\nEstimated tax: $53.78\nRewards points: -$147.40\nGrand total: $416.05",
+      "notes": "Order total with tax $563.45: $147.40 paid with rewards points and $416.05 charged to the Prime Visa. Shipping address and card number left out on purpose. Tax was split across items in proportion to price. Items showed as still cancelable when pasted.",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-13",
+      "title": "Lowe's order (Rainier store pickup): screw gun, battery pack, right-angle drill",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Order page pasted by Per on Nov 30 (preparing, pickup today). Per reported Dec 1: complete and paid, $378.00 + $39.88 tax = $417.88",
+      "excerpt": "XR 20-volt max brushless screw gun (battery and charger not included), item #5341862, model DCF630B: $99.50 (was $199.00; saved $99.50 with Buy 1, Get More), qty 1\n20 volt 2-pack 5 Ah battery and charger, item #1138408, model DCB205-2C: $99.50 (was $199.00; saved $99.50 with Buy 1, Get More), qty 1\n20-volt max 3/8-in keyless right-angle cordless drill (charger not included), item #430384, model DCD740B: $179.00, qty 1\nPickup: Rainier Lowe's, 2700 Rainier Avenue South, Seattle",
+      "notes": "The pasted page showed item prices only. Tax ($39.88) and total ($417.88) come from Per's Dec 1 message; payment recorded Dec 1, with tax split across the 3 items by price. Payment method not given.",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-14",
+      "title": "Amazon order receipt: Focal in-ceiling speaker",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Pasted by Per on Nov 30; not yet delivered (arriving Dec 4 to Dec 8)",
+      "excerpt": "Focal 100 IC 6-ST stereo-input in-ceiling speaker, sold by Grenade Audio: $377.29\nItem(s) subtotal: $377.29\nShipping & handling: $0.00\nTotal before tax: $377.29\nEstimated tax: $39.80\nGrand total: $417.09\nPayment: Prime Visa (no rewards points used)",
+      "notes": "Shipping address and card number left out on purpose. Single item, so all tax is on this line.",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-15",
+      "title": "Amazon order receipt: Dynamat speaker enclosure, fan cover, Sonos Amp",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-11-27",
+      "verification": "confirmed",
+      "contentStatus": "Pasted by Per on Nov 30; order placed Nov 27; enclosure and amp delivered Nov 29, fan cover arriving Nov 30",
+      "excerpt": "Dynamat DynaBox in-ceiling speaker enclosure system, universal fit, sold by Dynamat: $165.95 (delivered Nov 29)\nFittes Flush 14.25x14.25\" ABS exhaust fan cover, white, sold by Fittes: $77.00 (arriving Nov 30)\nSonos Amp, black, sold by Amazon.com: price not shown on pasted page (delivered Nov 29)\nItem(s) subtotal: $1,041.95\nShipping & handling: $0.00\nEstimated tax: $109.92\nGrand total: $1,151.87\nPayment: Prime Visa\nReturn or replace (enclosure): eligible through Jan 31, 2027",
+      "notes": "Shipping address, card number and order number left out on purpose. The Sonos Amp price ($799.00) is derived: subtotal minus the two listed items. Tax was split across items in proportion to price.",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-16",
+      "title": "Amazon order receipt: Panasonic bath fan and Lutron humidity switch",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-11-27",
+      "verification": "confirmed",
+      "contentStatus": "Pasted by Per on Nov 30; order placed Nov 27; delivered Nov 28",
+      "excerpt": "Panasonic FV-0511VF1 WhisperFit retrofit bath fan, 50-80-110 CFM, sold by Pattern Professional: $140.99 (delivered Nov 28)\nLutron humidity sensor switch, 3 A single pole, MS-HS3G-WH, white: price not shown on pasted page (delivered Nov 28)\nItem(s) subtotal: $182.98\nShipping & handling: $2.99, free shipping: -$2.99\nEstimated tax: $19.30\nGrand total: $202.28\nPayment: Prime Visa\nReturn or replace (fan): eligible through Jan 31, 2027",
+      "notes": "Shipping address, card number and order number left out on purpose. The Lutron switch price ($41.99) is derived: subtotal minus the fan. Tax was split across items in proportion to price.",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-17",
+      "title": "Amazon order receipt: water pressure gauge and test adapter",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Pasted by Per on Nov 30; gauge delivered Nov 28, adapter arriving Nov 30 (order date not shown)",
+      "excerpt": "SENCTRL 0-100 psi lead-free water pressure gauge, 2.5\" dial, 3/4\" female garden hose thread, sold by SENCTRL: $13.99 (delivered Nov 28)\nHooshing 3/4 GHT male to 3/8 compression female reducer adapter, brass, sold by hooshing: $11.99 (arriving Nov 30)\nItem(s) subtotal: $25.98\nShipping & handling: $0.00\nEstimated tax: $2.74\nGift card amount: -$12.57\nGrand total: $16.15\nPayment: Amazon gift card ($12.57) + Prime Visa ($16.15)\nReturn or replace (gauge): eligible through Jan 31, 2027",
+      "notes": "Per's stated purpose: water flow and pressure testing to choose the right new toilet. Shipping address and card number left out on purpose. Tax was split across items in proportion to price.",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-18",
+      "title": "Per's decision: Schluter shower system (Copilot chat, Nov 30)",
+      "type": "Copilot chat",
+      "url": "",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Stated directly by Per in the Copilot chat on Nov 30, 2026",
+      "excerpt": "I am going with the Schluter Kerdi board and Schluter shower pan system for curbless shower. the shower pan will be the 36\" x 48\" and I'll use the full pan. I also want to recess glass in the tile via Schluter's option they have a rail or something you can include, and include a 12\" x 24\" prebuilt niche with LED light from Schluter. i need kerdi trowel also. ... Also include the schluter quick set or whatever they call it.",
+      "notes": "Store: Lowe's or Home Depot, one place if possible. Home Depot chosen because it lists the 36x48 tray and lighted niches.",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-19",
+      "title": "Home Depot price check for Schluter shower list (Nov 30)",
+      "type": "Web page",
+      "url": "https://www.homedepot.com/b/Flooring-Flooring-Supplies/Schluter/Kerdi-Shower/N-5yc1vZcdu0Z7foZ1z1shdf",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Prices read from homedepot.com listings via web search on Nov 30, 2026; online prices, before tax; may differ by store and change",
+      "excerpt": "Tray KST915/1220BF $162.33; KERDI-DRAIN flange KD2FLKPVC $86.76; grate KD4GRKE $61.32; KERDI-BOARD 32x48 $43.09 each; screws/washers 100-pack $30.56; KERDI-BAND 5in x 32ft10in $43.70; KERDI-FIX $29.97; SNLT niche 12x20 $331.66 (12x28 $343.25; no 12x24); Liprotec-ECX $252.88; DECO-SG SG100AE12 $25.20; KERDI trowel TRL-KER $41.57 (listed out of stock); ALL-SET 50 lb $36.47.",
+      "notes": "Liprotec-CW cable not priced. FAST-SET not listed at Home Depot; ALL-SET used instead.",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-20",
+      "title": "Per's decision: QuietZone PINK Next Gen wall insulation (Copilot chat, Nov 30)",
+      "type": "Copilot chat",
+      "url": "",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Stated directly by Per in the Copilot chat on Nov 30, 2026",
+      "excerpt": "I want QuietZone PINK Next Gen for 3 of the 4 walls. 16\" on center stud spacing. 2 shorter walls and one of the longer ones. (Follow-up: all 3 walls are interior; buy from Home Depot since Lowe's doesn't list QuietZone.)",
+      "notes": "",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-21",
+      "title": "Lowe's and Home Depot insulation check (Nov 30)",
+      "type": "Web page",
+      "url": "https://www.homedepot.com/p/Owens-Corning-R-13-Unfaced-Fiberglass-Insulation-Batt-15-in-x-93-in-1-Bag-E51/100320320",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Read from lowes.com and homedepot.com via web search on Nov 30, 2026; online price before tax",
+      "excerpt": "",
+      "notes": "QuietZone PINK Next Gen was not found at Lowe's or Home Depot (US); it appears on Owens Corning Canada and Canadian retailers. Lowe's does not show prices online. Home Depot E51: Owens Corning PINK Next Gen R-13 unfaced, 3.5 x 15 x 93 in, 11 batts / 106.56 sq ft per bag, $90.97 per bag, listed with a soundproofing feature. Lowe's closest: PINK Next Gen R-15 unfaced 15 x 93 in, item 1245288, 8 batts / 77.5 sq ft, price not shown.",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-22",
+      "title": "Home Depot moisture-resistant drywall check (Nov 30)",
+      "type": "Web page",
+      "url": "https://www.homedepot.com/p/USG-Sheetrock-Brand-1-2-in-x-4-ft-x-8-ft-USG-Sheetrock-Brand-UltraLight-Mold-Tough-Drywall-Panels-14302111708/203768542",
+      "date": "2026-11-30",
+      "verification": "confirmed",
+      "contentStatus": "Read from homedepot.com via web search on Nov 30, 2026; online price before tax; may differ by store",
+      "excerpt": "USG Sheetrock UltraLight Mold Tough 1/2 in. x 4 ft. x 8 ft., model 14302111708, $23.88 per sheet (32 sq ft). USG says it is not suitable as a tile substrate in showers or other areas with direct water exposure (KERDI-BOARD covers the shower).",
+      "notes": "Per asked on Nov 30, 2026 for moisture-resistant drywall where there is no KERDI-BOARD, on the same 3 walls as the insulation.",
+      "addedOn": "2026-11-30"
+    }
+  ]
+}
