@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import './App.css'
-import { costsToCsv, fmtMoney, planOrder, splitLine, totalsOf, contingencyAmount, todayISO } from './lib/tracker-calc'
+import { Overview } from './Overview'
+import { costsToCsv, fmtMoney, planOrder, splitLine, totalsOf, todayISO } from './lib/tracker-calc'
 import { loadSnapshot as loadGitHubSnapshot, saveSnapshot as saveGitHubSnapshot, type Snapshot as GitHubSnapshot } from './lib/github'
 import { loadShared, saveShared, supabase, type Snapshot } from './lib/supabase'
 import { parseTrackerData } from './lib/tracker-parse'
@@ -25,6 +26,7 @@ function newId(prefix: string) {
 
 export default function App() {
   const [section, setSection] = useState<Section>('overview')
+  const [targetTask, setTargetTask] = useState<string | null>(null)
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [data, setData] = useState<TrackerData | null>(null)
   const [error, setError] = useState('')
@@ -157,7 +159,7 @@ export default function App() {
       <header>
         <div className="brand"><strong>{data.settings.name}</strong><span>Remodel tracker</span></div>
         <nav aria-label="Sections">
-          {nav.map((item) => <button key={item.id} className={section === item.id ? 'active' : ''} onClick={() => setSection(item.id)}>{item.label}</button>)}
+          {nav.map((item) => <button key={item.id} className={section === item.id ? 'active' : ''} onClick={() => { setTargetTask(null); setSection(item.id) }}>{item.label}</button>)}
         </nav>
         <div className="account">
           {supabase ? (session ? <><span>{canEdit ? `Editing as ${session.user.email}` : 'Checking or not approved for editing'}</span><button onClick={() => void signOut()}>Sign out</button></> : <button onClick={() => setShowSignIn(!showSignIn)}>Sign in to edit</button>) : (token ? <><span>{canEdit ? `Editing as ${githubUser}` : 'GitHub token not approved'}</span><button onClick={disconnectGitHub}>Disconnect</button></> : <button onClick={connectGitHub}>Connect to edit</button>)}
@@ -170,50 +172,13 @@ export default function App() {
       {supabase && snapshot?.revision === null && <div className="banner">This is the GitHub copy. {canEdit ? <button disabled={saving} onClick={() => void update(data)}>Import it into shared storage</button> : 'An approved editor must sign in and import it into shared storage.'}</div>}
       {!supabase && <div className="banner">Email sign-in is not configured. GitHub token editing remains available until setup is complete. See SETUP.md.</div>}
       <main>
-        {section === 'overview' && <Overview data={data} onNavigate={setSection} />}
+        {section === 'overview' && <Overview data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} onNavigate={setSection} onTask={(id) => { setTargetTask(id); setSection('plan') }} />}
         {section === 'costs' && <Costs data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
-        {section === 'plan' && <Plan data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
+        {section === 'plan' && <Plan data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} targetTask={targetTask} />}
         {section === 'decisions' && <Decisions data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
         {section === 'sources' && <Sources data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
         {section === 'backup' && <Backup data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
       </main>
-    </div>
-  )
-}
-
-function Overview({ data, onNavigate }: { data: TrackerData; onNavigate: (s: Section) => void }) {
-  const totals = totalsOf(data.costs)
-  const accepted = data.tasks.filter((t) => t.status !== 'suggested')
-  const done = accepted.filter((t) => t.status === 'done').length
-  const ready = planOrder(accepted.filter((t) => t.status !== 'done'), data.tasks).filter((t) => t.status !== 'blocked' && !t.dependsOn.some((id) => data.tasks.find((d) => d.id === id)?.status !== 'done') && !t.blocker).slice(0, 6)
-  const blocked = data.tasks.filter((t) => t.status !== 'done' && (t.status === 'blocked' || t.blocker || t.dependsOn.some((id) => data.tasks.find((d) => d.id === id)?.status !== 'done')))
-  const contingency = contingencyAmount(data.settings)
-  return (
-    <div className="grid overview">
-      <div>
-        <h1>{data.settings.name}</h1>
-        <section className="card"><h2>Budget</h2>
-          <div className="metrics">
-            <Metric label="Paid" value={fmtMoney(totals.paid, data.settings.currency)} />
-            <Metric label="Open commitments" value={fmtMoney(totals.committedOpen, data.settings.currency)} />
-            <Metric label="Open estimates" value={fmtMoney(totals.estimateOpen, data.settings.currency)} />
-            <Metric label="Projected" value={fmtMoney(totals.projected, data.settings.currency)} />
-            <Metric label="Budget" value={fmtMoney(data.settings.budget ?? 0, data.settings.currency)} />
-            <Metric label="Contingency" value={contingency === null ? 'Not entered' : fmtMoney(contingency, data.settings.currency)} />
-          </div>
-          <button className="text-button" onClick={() => onNavigate('costs')}>Open costs</button>
-        </section>
-        <section className="card"><h2>Plan progress</h2><p>{accepted.length ? `${done} of ${accepted.length} tasks done (${Math.round(done / accepted.length * 100)}%)` : 'No accepted tasks yet'}</p></section>
-        <section className="card"><h2>Next actions</h2>{ready.length ? <ul className="rows">{ready.map((t) => <li key={t.id}><strong>{t.title}</strong><span>{t.owner || 'Unassigned'}{t.due ? ` · due ${t.due}` : ''}</span></li>)}</ul> : <p>No unblocked tasks.</p>}</section>
-      </div>
-      <aside>
-        <section className="card"><h2>Room & shower</h2>
-          <dl><dt>Room</dt><dd>{[data.settings.roomLength, data.settings.roomWidth].filter(Boolean).join(' × ') || 'Not entered'}</dd><dt>Ceiling</dt><dd>{data.settings.ceilingHeight || 'Not entered'}</dd></dl>
-          {data.settings.roomNotes && <p>{data.settings.roomNotes}</p>}
-        </section>
-        <section className="card"><h2>Blockers</h2>{blocked.length ? <ul>{blocked.map((t) => <li key={t.id}><strong>{t.title}</strong>{t.blocker && <span>{t.blocker}</span>}</li>)}</ul> : <p>Nothing is blocked.</p>}</section>
-        <section className="card"><h2>Needs review</h2><p>{data.decisions.filter((d) => d.status === 'unverified-topic').length} unverified topics</p><p>{data.sources.filter((s) => s.verification === 'unverified').length} unverified sources</p></section>
-      </aside>
     </div>
   )
 }
@@ -244,8 +209,14 @@ function Costs({ data, canEdit, update }: EditProps) {
 
 type EditProps = { data: TrackerData; canEdit: boolean; update: (data: TrackerData) => Promise<boolean> }
 
-function Plan({ data, canEdit, update }: EditProps) {
+function Plan({ data, canEdit, update, targetTask }: EditProps & { targetTask: string | null }) {
   const [editing, setEditing] = useState<Task | null>(null)
+  const targetRef = useRef<HTMLTableRowElement>(null)
+  useEffect(() => {
+    if (!targetTask || !targetRef.current) return
+    targetRef.current.focus({ preventScroll: true })
+    targetRef.current.scrollIntoView({ block: 'center' })
+  }, [targetTask])
   const blank: Task = { id: '', title: '', status: 'todo', priority: '', owner: '', due: '', dependsOn: [], blocker: '', notes: '', origin: 'user', sourceId: '' }
   function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (!editing) return
@@ -253,7 +224,7 @@ function Plan({ data, canEdit, update }: EditProps) {
     const task: Task = { ...editing, id: editing.id || newId('task'), title: String(f.get('title')).trim(), status: String(f.get('status')) as Task['status'], priority: String(f.get('priority')) as Task['priority'], owner: String(f.get('owner')).trim(), due: String(f.get('due')), blocker: String(f.get('blocker')).trim(), notes: String(f.get('notes')).trim() }
     void update({ ...data, tasks: editing.id ? data.tasks.map((t) => t.id === task.id ? task : t) : [...data.tasks, task] }); setEditing(null)
   }
-  return <div className="section"><div className="section-head"><h1>Action plan</h1>{canEdit && <button onClick={() => setEditing(blank)}>Add task</button>}</div><p className="hint">Prerequisites are listed first, then tasks are ordered by inherited urgency, priority and due date.</p><div className="table-wrap"><table><thead><tr><th>#</th><th>Task</th><th>Status</th><th>Priority</th><th>Owner</th><th>Due</th>{canEdit && <th><span className="sr-only">Actions</span></th>}</tr></thead><tbody>{planOrder(data.tasks).map((t,i) => <tr key={t.id}><td>{i+1}</td><td><strong>{t.title}</strong>{t.notes && <small>{t.notes}</small>}</td><td>{t.status}</td><td>{t.priority || '—'}</td><td>{t.owner || 'Unassigned'}</td><td>{t.due || '—'}</td>{canEdit && <td><button onClick={() => setEditing(t)}>Edit</button></td>}</tr>)}</tbody></table></div>
+  return <div className="section"><div className="section-head"><h1>Action plan</h1>{canEdit && <button onClick={() => setEditing(blank)}>Add task</button>}</div><p className="hint">Prerequisites are listed first, then tasks are ordered by inherited urgency, priority and due date.</p><div className="table-wrap"><table><thead><tr><th>#</th><th>Task</th><th>Status</th><th>Priority</th><th>Owner</th><th>Due</th>{canEdit && <th><span className="sr-only">Actions</span></th>}</tr></thead><tbody>{planOrder(data.tasks).map((t,i) => <tr key={t.id} ref={targetTask === t.id ? targetRef : undefined} tabIndex={targetTask === t.id ? -1 : undefined} className={targetTask === t.id ? 'target-task' : undefined}><td>{i+1}</td><td><strong>{t.title}</strong>{t.notes && <small>{t.notes}</small>}</td><td>{t.status}</td><td>{t.priority || '—'}</td><td>{t.owner || 'Unassigned'}</td><td>{t.due || '—'}</td>{canEdit && <td><button onClick={() => setEditing(t)}>Edit</button></td>}</tr>)}</tbody></table></div>
   {editing && <form className="card form" onSubmit={save}><h2>{editing.id ? 'Edit task' : 'Add task'}</h2><label>Title<input name="title" defaultValue={editing.title} required /></label><div className="form-grid"><label>Status<select name="status" defaultValue={editing.status}>{['suggested','todo','in-progress','blocked','done'].map((x)=><option key={x}>{x}</option>)}</select></label><label>Priority<select name="priority" defaultValue={editing.priority}><option value="">None</option><option>high</option><option>medium</option><option>low</option></select></label></div><div className="form-grid"><label>Owner<input name="owner" defaultValue={editing.owner} /></label><label>Due date<input name="due" type="date" defaultValue={editing.due} /></label></div><label>Outside blocker<input name="blocker" defaultValue={editing.blocker} /></label><label>Notes<textarea name="notes" defaultValue={editing.notes} /></label><div className="form-actions"><button type="button" onClick={() => setEditing(null)}>Cancel</button><button type="submit">Save</button></div></form>}
   </div>
 }

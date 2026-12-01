@@ -30,4 +30,31 @@ table { border-collapse:collapse; width:100%; min-width:680px; } th,td { text-al
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }.eyebrow { color:#647b88; font-size:.7rem; text-transform:uppercase; }.status { color:#647b88; }.cards button { margin-top:.5rem; }
 .timeline { list-style:none; padding:0; }.timeline li { }.source-head { display:flex; justify-content:space-between; }.source-head span { color:#647b88; font-size:.8rem; } blockquote { border-left:3px solid #b9ccd6; padding:.4rem .8rem; white-space:pre-wrap; }
 .hint { color:#647b88; }.card label { display:block; margin:.7rem 0; }.card textarea { width:100%; }
+.overview-card { padding:1.25rem; margin-bottom:1.5rem; }
+.overview-heading { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.8rem; }
+.overview-heading h2,.overview-heading p { margin:0; }
+.overview-actions { display:flex; justify-content:flex-end; margin-top:1rem; }
+.budget-picture { display:block; width:100%; height:3rem; margin:1.2rem 0; }
+.budget-metrics { grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); }
+.progress-bar { display:flex; overflow:hidden; height:1rem; background:#e8eef2; border-radius:.2rem; }
+.progress-bar span { height:100%; }
+.progress-done { background:#188346; }.progress-in-progress { background:#32688b; }.progress-blocked { background:#c22f38; }.progress-todo { background:#cbd8e1; }
+.progress-legend { display:flex; flex-wrap:wrap; gap:.75rem; list-style:none; padding:0; margin:.7rem 0 0; font-size:.8rem; }
+.badge { display:inline-block; border-radius:1rem; padding:.2rem .55rem; background:#e8eef2; color:#344c59; font-size:.75rem; white-space:nowrap; }
+.badge-done { background:#dcf6e5; color:#116a36; }.badge-in-progress { background:#dcecff; color:#174f8b; }.badge-blocked,.priority-high { background:#ffe3e3; color:#982525; }.priority-medium { background:#fff1c5; color:#805000; }.badge-suggested { background:#efe5ff; color:#644093; }
+.action-list,.blocker-list { list-style:none; padding:0; margin:0; }
+.action-list { border:1px solid var(--line); border-radius:.65rem; overflow:hidden; background:var(--card); }
+.action-list li { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.85rem 1rem; border-bottom:1px solid var(--line); }
+.action-list li:last-child { border-bottom:0; }.action-list small { display:block; color:#647b88; margin-top:.15rem; }
+.action-badges { display:flex; flex-wrap:wrap; gap:.4rem; }
+.link-button { display:inline; border:0; padding:0; border-radius:0; color:#245d80; background:transparent; text-align:left; text-decoration:underline; text-underline-offset:.15em; }
+.link-button:hover { color:#123e5b; background:transparent; }.link-button:focus-visible { outline:2px solid #32688b; outline-offset:3px; }
+.action-title { font-weight:600; }
+.blocker-list li + li { margin-top:.85rem; }.blocker-list strong { display:block; }.blocker-list div { margin-top:.15rem; }
+.dimensions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; margin:.8rem 0; }.dimensions dt { color:#647b88; font-size:.8rem; }.dimensions dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+.shower-details { border-top:1px solid var(--line); margin-top:1rem; padding-top:.85rem; }.shower-details h3,.room-form h3 { margin:.25rem 0; font-size:.95rem; }
+.shower-diagram { display:block; width:10rem; max-width:100%; height:8rem; margin:.5rem auto; }.shower-diagram text { font-size:8px; fill:#647b88; }
+.wall-details,.detail-bullets { padding-left:1.25rem; font-size:.85rem; }.wall-details li,.detail-bullets li { margin:.3rem 0; }.wall-details { color:#536b78; }
+.target-task { background:#e5f2fa; outline:2px solid #32688b; outline-offset:-2px; scroll-margin-top:6rem; }
 @media(max-width:800px){.overview{grid-template-columns:1fr}.app-shell header{align-items:flex-start}.brand{width:100%}nav{order:3;width:100%}.account{position:absolute;right:.7rem;top:.7rem}.form-grid{grid-template-columns:1fr}.rows li{flex-direction:column}}
+@media(max-width:480px){.action-list li{align-items:flex-start;flex-direction:column}.overview-card{padding:1rem}.dimensions{gap:.3rem}}
