@@ -5,6 +5,7 @@ const REPO = 'perfarny/bathremodel'
 const BRANCH = 'main'
 const DATA_PATH = 'bathroom-remodel-tracker-old/data/tracker-data.json'
 const API = `https://api.github.com/repos/${REPO}`
+const RAW_DATA = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DATA_PATH}`
 
 export interface Snapshot {
   data: TrackerData
@@ -38,19 +39,22 @@ async function check(response: Response): Promise<void> {
   throw new Error(`GitHub request failed (${response.status}). Please try again.`)
 }
 
-export async function loadSnapshot(token?: string): Promise<Snapshot> {
-  const response = await fetch(`${API}/contents/${DATA_PATH}?ref=${BRANCH}`, { headers: headers(token), cache: 'no-store' })
-  await check(response)
-  const body: unknown = await response.json()
-  if (!body || typeof body !== 'object' || !('content' in body) || !('sha' in body) ||
-      typeof body.content !== 'string' || typeof body.sha !== 'string') {
-    throw new Error('GitHub returned an unreadable backup.')
+export async function loadSnapshot(): Promise<Snapshot> {
+  const response = await fetch(`${RAW_DATA}?v=${crypto.randomUUID()}`, { cache: 'no-store' })
+  if (!response.ok) {
+    throw new Error(`Could not load the public tracker data from GitHub (${response.status}). Please try again.`)
   }
-  const binary = atob(body.content.replace(/\s/g, ''))
-  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0))
+  const bytes = new Uint8Array(await response.arrayBuffer())
+  // The Contents API requires the Git blob SHA of the exact bytes being edited.
+  const prefix = new TextEncoder().encode(`blob ${bytes.length}\0`)
+  const blob = new Uint8Array(prefix.length + bytes.length)
+  blob.set(prefix)
+  blob.set(bytes, prefix.length)
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-1', blob))
+  const sha = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('')
   const data = parseTrackerData(JSON.parse(new TextDecoder().decode(bytes)))
   if (!data) throw new Error('The shared backup is invalid.')
-  return { data, sha: body.sha }
+  return { data, sha }
 }
 
 export async function saveSnapshot(token: string, snapshot: Snapshot, data: TrackerData): Promise<Snapshot> {
