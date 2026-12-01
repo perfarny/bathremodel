@@ -4,27 +4,22 @@ import './App.css'
 import { Overview } from './Overview'
 import { Costs } from './Costs'
 import { ActionPlan } from './ActionPlan'
-import { costsToCsv, todayISO } from './lib/tracker-calc'
+import { Decisions } from './Decisions'
+import { costsToCsv } from './lib/tracker-calc'
 import { loadSnapshot as loadGitHubSnapshot, saveSnapshot as saveGitHubSnapshot, type Snapshot as GitHubSnapshot } from './lib/github'
 import { loadShared, saveShared, supabase, type Snapshot } from './lib/supabase'
 import { parseTrackerData } from './lib/tracker-parse'
-import { safeUrl } from './lib/safe-url'
-import type { Decision, Source, TrackerData } from './lib/tracker-types'
+import type { TrackerData } from './lib/tracker-types'
 
-type Section = 'overview' | 'costs' | 'plan' | 'decisions' | 'sources' | 'backup'
+type Section = 'overview' | 'costs' | 'plan' | 'decisions' | 'backup'
 
 const nav: { id: Section; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'costs', label: 'Costs' },
   { id: 'plan', label: 'Action plan' },
   { id: 'decisions', label: 'Selections & decisions' },
-  { id: 'sources', label: 'Sources & notes' },
   { id: 'backup', label: 'Backup' },
 ]
-
-function newId(prefix: string) {
-  return `${prefix}-${crypto.randomUUID()}`
-}
 
 export default function App() {
   const [section, setSection] = useState<Section>('overview')
@@ -177,8 +172,7 @@ export default function App() {
         {section === 'overview' && <Overview data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} onNavigate={setSection} onTask={(id) => { setTargetTask(id); setSection('plan') }} />}
         {section === 'costs' && <Costs data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} />}
         {section === 'plan' && <ActionPlan data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} targetTask={targetTask} />}
-        {section === 'decisions' && <Decisions data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
-        {section === 'sources' && <Sources data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
+        {section === 'decisions' && <Decisions data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} />}
         {section === 'backup' && <Backup data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
       </main>
     </div>
@@ -186,24 +180,6 @@ export default function App() {
 }
 
 type EditProps = { data: TrackerData; canEdit: boolean; update: (data: TrackerData) => Promise<boolean> }
-
-function Decisions({ data, canEdit, update }: EditProps) {
-  const [editing, setEditing] = useState<Decision | null>(null)
-  const blank: Decision = { id:'',kind:'decision',topic:'',question:'',status:'open',alternatives:'',choice:'',product:'',vendor:'',productUrl:'',rationale:'',decidedBy:'',decidedOn:'',sourceIds:[] }
-  function save(e: FormEvent<HTMLFormElement>) { e.preventDefault(); if(!editing)return; const f=new FormData(e.currentTarget); const d:Decision={...editing,id:editing.id||newId('decision'),topic:String(f.get('topic')).trim(),question:String(f.get('question')).trim(),status:String(f.get('status')) as Decision['status'],choice:String(f.get('choice')).trim(),rationale:String(f.get('rationale')).trim(),product:String(f.get('product')).trim(),vendor:String(f.get('vendor')).trim()}; void update({...data,decisions:editing.id?data.decisions.map((x)=>x.id===d.id?d:x):[...data.decisions,d]});setEditing(null)}
-  return <div className="section"><div className="section-head"><h1>Selections & decisions</h1>{canEdit&&<button onClick={()=>setEditing(blank)}>Add decision</button>}</div><div className="cards">{data.decisions.map((d)=><article className="card" key={d.id}><span className="eyebrow">{d.kind}</span><h2>{d.topic}</h2>{d.question&&<p>{d.question}</p>}<strong>{d.choice||d.product||'Not decided'}</strong>{d.rationale&&<p>{d.rationale}</p>}<p className="status">{d.status}</p>{canEdit&&<button onClick={()=>setEditing(d)}>Edit</button>}</article>)}</div>
-  {editing&&<form className="card form" onSubmit={save}><h2>{editing.id?'Edit':'Add'} decision</h2><label>Topic<input name="topic" defaultValue={editing.topic} required /></label><label>Question<textarea name="question" defaultValue={editing.question}/></label><label>Status<select name="status" defaultValue={editing.status}>{['unverified-topic','open','reviewing','confirmed','dropped'].map((x)=><option key={x}>{x}</option>)}</select></label><label>Choice<input name="choice" defaultValue={editing.choice}/></label><label>Product<input name="product" defaultValue={editing.product}/></label><label>Vendor<input name="vendor" defaultValue={editing.vendor}/></label><label>Rationale<textarea name="rationale" defaultValue={editing.rationale}/></label><div className="form-actions"><button type="button" onClick={()=>setEditing(null)}>Cancel</button><button type="submit">Save</button></div></form>}
-  </div>
-}
-
-function Sources({ data, canEdit, update }: EditProps) {
-  const [editing,setEditing]=useState<Source|null>(null)
-  const blank:Source={id:'',title:'',type:'Note',url:'',date:'',verification:'unverified',contentStatus:'',excerpt:'',notes:'',addedOn:todayISO()}
-  function save(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!editing)return;const f=new FormData(e.currentTarget);const s:Source={...editing,id:editing.id||newId('source'),title:String(f.get('title')).trim(),type:String(f.get('type')) as Source['type'],url:String(f.get('url')).trim(),date:String(f.get('date')),verification:String(f.get('verification')) as Source['verification'],excerpt:String(f.get('excerpt')).trim(),notes:String(f.get('notes')).trim()};void update({...data,sources:editing.id?data.sources.map((x)=>x.id===s.id?s:x):[...data.sources,s]});setEditing(null)}
-  return <div className="section"><div className="section-head"><h1>Sources & notes</h1>{canEdit&&<button onClick={()=>setEditing(blank)}>Add source</button>}</div><ol className="timeline">{data.sources.map((s)=><li className="card" key={s.id}><div className="source-head"><h2>{s.title}</h2><span>{s.verification}</span></div><p>{s.type}{s.date&&` · ${s.date}`}</p>{safeUrl(s.url)&&<a href={safeUrl(s.url)} target="_blank" rel="noreferrer">Open source</a>}{s.excerpt&&<blockquote>{s.excerpt}</blockquote>}{s.notes&&<p>{s.notes}</p>}{canEdit&&<button onClick={()=>setEditing(s)}>Edit</button>}</li>)}</ol>
-  {editing&&<form className="card form" onSubmit={save}><h2>{editing.id?'Edit':'Add'} source</h2><label>Title<input name="title" defaultValue={editing.title} required/></label><div className="form-grid"><label>Type<select name="type" defaultValue={editing.type}>{['Cowork task','Copilot chat','Email','Quote','Receipt','Web page','Note','Other'].map((x)=><option key={x}>{x}</option>)}</select></label><label>Date<input name="date" type="date" defaultValue={editing.date}/></label></div><label>URL<input name="url" type="url" defaultValue={editing.url}/></label><label>Verification<select name="verification" defaultValue={editing.verification}><option value="unverified">Unverified</option><option value="confirmed">Confirmed</option></select></label><label>Excerpt<textarea name="excerpt" defaultValue={editing.excerpt}/></label><label>Notes<textarea name="notes" defaultValue={editing.notes}/></label><div className="form-actions"><button type="button" onClick={()=>setEditing(null)}>Cancel</button><button type="submit">Save</button></div></form>}
-  </div>
-}
 
 function Backup({ data, canEdit, update }: EditProps) {
   const [message,setMessage]=useState('')

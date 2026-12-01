@@ -9,7 +9,7 @@ type Props = {
   canEdit: boolean
   saving: boolean
   update: (data: TrackerData) => Promise<boolean>
-  onNavigate: (section: 'costs' | 'plan') => void
+  onNavigate: (section: 'costs' | 'plan' | 'decisions') => void
   onTask: (id: string) => void
 }
 
@@ -56,7 +56,7 @@ export function Overview({ data, canEdit, saving, update, onNavigate, onTask }: 
           </li>
         })}</ul> : <p>Nothing is blocked.</p>}
       </section>
-      <section className="card overview-card"><h2>Needs review</h2><p>{data.decisions.filter((d) => d.status === 'unverified-topic').length} unverified topics</p><p>{data.sources.filter((s) => s.verification === 'unverified').length} unverified sources</p></section>
+      <section className="card overview-card"><h2>Selections &amp; decisions</h2><p>{data.decisions.filter((d) => d.status !== 'confirmed' && d.status !== 'dropped').length} topics need a choice</p><button className="text-button" onClick={() => onNavigate('decisions')}>Review decisions →</button></section>
     </aside>
   </div>
 }
