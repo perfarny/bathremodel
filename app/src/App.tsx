@@ -1,8 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import type { Session } from '@supabase/supabase-js'
 import './App.css'
 import { costsToCsv, fmtMoney, planOrder, splitLine, totalsOf, contingencyAmount, todayISO } from './lib/tracker-calc'
-import { loadSnapshot, saveSnapshot, type Snapshot } from './lib/github'
+import { loadSnapshot as loadGitHubSnapshot, saveSnapshot as saveGitHubSnapshot, type Snapshot as GitHubSnapshot } from './lib/github'
+import { loadShared, saveShared, supabase, type Snapshot } from './lib/supabase'
 import { parseTrackerData } from './lib/tracker-parse'
+import { safeUrl } from './lib/safe-url'
 import type { CostLine, Task, Decision, Source, TrackerData } from './lib/tracker-types'
 
 type Section = 'overview' | 'costs' | 'plan' | 'decisions' | 'sources' | 'backup'
@@ -20,69 +23,129 @@ function newId(prefix: string) {
   return `${prefix}-${crypto.randomUUID()}`
 }
 
-async function downloadGitHubUser(token: string): Promise<string | null> {
-  if (!token) return null
-  const response = await fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } })
-  if (!response.ok) return null
-  const body = await response.json() as { login?: string }
-  return body.login?.toLowerCase() ?? null
-}
-
 export default function App() {
   const [section, setSection] = useState<Section>('overview')
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [data, setData] = useState<TrackerData | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
-  const [token, setToken] = useState(() => localStorage.getItem('bathremodel-github-token') ?? '')
-  const [editorLogin, setEditorLogin] = useState('')
+  const [session, setSession] = useState<Session | null>(null)
+  const [authorizedUser, setAuthorizedUser] = useState('')
+  const [githubSnapshot, setGitHubSnapshot] = useState<GitHubSnapshot | null>(null)
+  const [token, setToken] = useState(() => supabase ? '' : localStorage.getItem('bathremodel-github-token') ?? '')
+  const [githubUser, setGitHubUser] = useState('')
+  const [email, setEmail] = useState('')
+  const [showSignIn, setShowSignIn] = useState(false)
+  const [message, setMessage] = useState('')
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    void loadSnapshot().then((result) => {
+    if (supabase) localStorage.removeItem('bathremodel-github-token')
+    void (async () => {
+      const shared = supabase ? await loadShared(supabase) : null
+      if (shared) return shared
+      const existing = await loadGitHubSnapshot()
+      if (!supabase) setGitHubSnapshot(existing)
+      return { data: existing.data, revision: null }
+    })().then((result) => {
       setSnapshot(result)
       setData(result.data)
     }).catch((e: unknown) => setError(e instanceof Error ? e.message : 'Could not load tracker')).finally(() => setLoading(false))
   }, [])
 
   useEffect(() => {
-    if (!token) return
-    void downloadGitHubUser(token).then((login) => setEditorLogin(login ?? ''))
+    if (supabase || !token) return
+    let active = true
+    void fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('GitHub token was rejected.')
+        const user = await response.json() as { login?: string }
+        if (active) setGitHubUser(user.login?.toLowerCase() ?? '')
+      }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : 'Could not verify GitHub token.') })
+    return () => { active = false }
   }, [token])
 
-  const editorLogins = (import.meta.env.VITE_EDITOR_LOGINS as string | undefined)?.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean) ?? []
-  const canEdit = Boolean(token && editorLogin && (editorLogins.length ? editorLogins.includes(editorLogin) : editorLogin === 'perfarny'))
+  useEffect(() => {
+    if (!supabase) return
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    return () => subscription.unsubscribe()
+  }, [])
 
+  useEffect(() => {
+    if (!supabase || !session) return
+    let active = true
+    void supabase.rpc('is_tracker_editor').then(({ data: allowed, error: authError }) => {
+      if (!active) return
+      if (authError) {
+        setError(`Could not check editing access: ${authError.message}`)
+      } else {
+        setAuthorizedUser(allowed === true ? session.user.id : '')
+      }
+    })
+    return () => { active = false }
+  }, [session])
+
+  const legacyEditors = (import.meta.env.VITE_EDITOR_LOGINS as string | undefined)?.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean) ?? []
+  const legacyCanEdit = Boolean(!supabase && token && githubUser && (legacyEditors.length ? legacyEditors.includes(githubUser) : githubUser === 'perfarny'))
+  const canEdit = supabase ? Boolean(session && authorizedUser === session.user.id) : legacyCanEdit
   async function update(next: TrackerData) {
-    if (!snapshot) return
-    if (!canEdit) {
-      setError('Connect an approved GitHub account to save changes.')
-      return
+    if (!snapshot || !canEdit) {
+      setError('Sign in with an approved email address to save changes.')
+      return false
     }
     setSaving(true)
     setError('')
     try {
-      const result = await saveSnapshot(token, snapshot, next)
-      setSnapshot(result)
-      setData(result.data)
+      if (supabase) {
+        const result = await saveShared(supabase, snapshot, next)
+        setSnapshot(result)
+        setData(result.data)
+      } else {
+        if (!githubSnapshot) throw new Error('The GitHub copy is not loaded.')
+        const result = await saveGitHubSnapshot(token, githubSnapshot, next)
+        setGitHubSnapshot(result)
+        setData(result.data)
+      }
+      return true
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not save change.')
+      return false
     } finally {
       setSaving(false)
     }
   }
 
-  function connectToken() {
-    const entered = window.prompt('Paste a fine-grained GitHub token with Contents: Read and write permission for perfarny/bathremodel:')
-    if (entered === null) return
-    const clean = entered.trim()
-    setToken(clean)
-    localStorage.setItem('bathremodel-github-token', clean)
+  async function signIn(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!supabase) return
+    setError('')
+    setMessage('')
+    const { error: authError } = await supabase.auth.signInWithOtp({
+      email: email.trim(),
+      options: { emailRedirectTo: new URL(import.meta.env.BASE_URL, window.location.href).href },
+    })
+    if (authError) setError(`Could not send sign-in link: ${authError.message}`)
+    else setMessage('Check your email for a sign-in link. Open it on this device.')
   }
 
-  function disconnectToken() {
+  async function signOut() {
+    if (!supabase) return
+    const { error: authError } = await supabase.auth.signOut()
+    if (authError) setError(`Could not sign out: ${authError.message}`)
+    else { setAuthorizedUser(''); setMessage('Signed out.') }
+  }
+
+  function connectGitHub() {
+    const entered = window.prompt('Paste your fine-grained GitHub token:')
+    if (entered === null) return
+    setGitHubUser('')
+    setToken(entered.trim())
+    localStorage.setItem('bathremodel-github-token', entered.trim())
+  }
+
+  function disconnectGitHub() {
     setToken('')
-    setEditorLogin('')
+    setGitHubUser('')
     localStorage.removeItem('bathremodel-github-token')
   }
 
@@ -97,18 +160,22 @@ export default function App() {
           {nav.map((item) => <button key={item.id} className={section === item.id ? 'active' : ''} onClick={() => setSection(item.id)}>{item.label}</button>)}
         </nav>
         <div className="account">
-          {token ? <><span>{canEdit ? `Editing as ${editorLogin}` : 'Token not approved'}</span><button onClick={disconnectToken}>Disconnect</button></> : <button onClick={connectToken}>Connect to edit</button>}
+          {supabase ? (session ? <><span>{canEdit ? `Editing as ${session.user.email}` : 'Checking or not approved for editing'}</span><button onClick={() => void signOut()}>Sign out</button></> : <button onClick={() => setShowSignIn(!showSignIn)}>Sign in to edit</button>) : (token ? <><span>{canEdit ? `Editing as ${githubUser}` : 'GitHub token not approved'}</span><button onClick={disconnectGitHub}>Disconnect</button></> : <button onClick={connectGitHub}>Connect to edit</button>)}
         </div>
       </header>
+      {showSignIn && !session && supabase && <form className="banner sign-in" onSubmit={(e) => void signIn(e)}><label>Email address <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label> <button type="submit">Email sign-in link</button></form>}
+      {message && <div className="banner" role="status">{message}</div>}
       {error && <div className="banner error" role="alert">{error}</div>}
       {saving && <div className="banner" role="status">Saving…</div>}
+      {supabase && snapshot?.revision === null && <div className="banner">This is the GitHub copy. {canEdit ? <button disabled={saving} onClick={() => void update(data)}>Import it into shared storage</button> : 'An approved editor must sign in and import it into shared storage.'}</div>}
+      {!supabase && <div className="banner">Email sign-in is not configured. GitHub token editing remains available until setup is complete. See SETUP.md.</div>}
       <main>
         {section === 'overview' && <Overview data={data} onNavigate={setSection} />}
-        {section === 'costs' && <Costs data={data} canEdit={canEdit} update={update} />}
-        {section === 'plan' && <Plan data={data} canEdit={canEdit} update={update} />}
-        {section === 'decisions' && <Decisions data={data} canEdit={canEdit} update={update} />}
-        {section === 'sources' && <Sources data={data} canEdit={canEdit} update={update} />}
-        {section === 'backup' && <Backup data={data} canEdit={canEdit} update={update} />}
+        {section === 'costs' && <Costs data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
+        {section === 'plan' && <Plan data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
+        {section === 'decisions' && <Decisions data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
+        {section === 'sources' && <Sources data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
+        {section === 'backup' && <Backup data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
       </main>
     </div>
   )
@@ -175,7 +242,7 @@ function Costs({ data, canEdit, update }: EditProps) {
   </div>
 }
 
-type EditProps = { data: TrackerData; canEdit: boolean; update: (data: TrackerData) => Promise<void> }
+type EditProps = { data: TrackerData; canEdit: boolean; update: (data: TrackerData) => Promise<boolean> }
 
 function Plan({ data, canEdit, update }: EditProps) {
   const [editing, setEditing] = useState<Task | null>(null)
@@ -204,7 +271,7 @@ function Sources({ data, canEdit, update }: EditProps) {
   const [editing,setEditing]=useState<Source|null>(null)
   const blank:Source={id:'',title:'',type:'Note',url:'',date:'',verification:'unverified',contentStatus:'',excerpt:'',notes:'',addedOn:todayISO()}
   function save(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!editing)return;const f=new FormData(e.currentTarget);const s:Source={...editing,id:editing.id||newId('source'),title:String(f.get('title')).trim(),type:String(f.get('type')) as Source['type'],url:String(f.get('url')).trim(),date:String(f.get('date')),verification:String(f.get('verification')) as Source['verification'],excerpt:String(f.get('excerpt')).trim(),notes:String(f.get('notes')).trim()};void update({...data,sources:editing.id?data.sources.map((x)=>x.id===s.id?s:x):[...data.sources,s]});setEditing(null)}
-  return <div className="section"><div className="section-head"><h1>Sources & notes</h1>{canEdit&&<button onClick={()=>setEditing(blank)}>Add source</button>}</div><ol className="timeline">{data.sources.map((s)=><li className="card" key={s.id}><div className="source-head"><h2>{s.title}</h2><span>{s.verification}</span></div><p>{s.type}{s.date&&` · ${s.date}`}</p>{s.url&&<a href={s.url} target="_blank" rel="noreferrer">Open source</a>}{s.excerpt&&<blockquote>{s.excerpt}</blockquote>}{s.notes&&<p>{s.notes}</p>}{canEdit&&<button onClick={()=>setEditing(s)}>Edit</button>}</li>)}</ol>
+  return <div className="section"><div className="section-head"><h1>Sources & notes</h1>{canEdit&&<button onClick={()=>setEditing(blank)}>Add source</button>}</div><ol className="timeline">{data.sources.map((s)=><li className="card" key={s.id}><div className="source-head"><h2>{s.title}</h2><span>{s.verification}</span></div><p>{s.type}{s.date&&` · ${s.date}`}</p>{safeUrl(s.url)&&<a href={safeUrl(s.url)} target="_blank" rel="noreferrer">Open source</a>}{s.excerpt&&<blockquote>{s.excerpt}</blockquote>}{s.notes&&<p>{s.notes}</p>}{canEdit&&<button onClick={()=>setEditing(s)}>Edit</button>}</li>)}</ol>
   {editing&&<form className="card form" onSubmit={save}><h2>{editing.id?'Edit':'Add'} source</h2><label>Title<input name="title" defaultValue={editing.title} required/></label><div className="form-grid"><label>Type<select name="type" defaultValue={editing.type}>{['Cowork task','Copilot chat','Email','Quote','Receipt','Web page','Note','Other'].map((x)=><option key={x}>{x}</option>)}</select></label><label>Date<input name="date" type="date" defaultValue={editing.date}/></label></div><label>URL<input name="url" type="url" defaultValue={editing.url}/></label><label>Verification<select name="verification" defaultValue={editing.verification}><option value="unverified">Unverified</option><option value="confirmed">Confirmed</option></select></label><label>Excerpt<textarea name="excerpt" defaultValue={editing.excerpt}/></label><label>Notes<textarea name="notes" defaultValue={editing.notes}/></label><div className="form-actions"><button type="button" onClick={()=>setEditing(null)}>Cancel</button><button type="submit">Save</button></div></form>}
   </div>
 }
@@ -214,6 +281,6 @@ function Backup({ data, canEdit, update }: EditProps) {
   const [text,setText]=useState('')
   function downloadCsv(){const url=URL.createObjectURL(new Blob([costsToCsv(data)],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='bathroom-remodel-costs.csv';a.click();URL.revokeObjectURL(url)}
   function downloadJson(){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='bathroom-remodel-backup.json';a.click();URL.revokeObjectURL(url)}
-  function restore(){if(!canEdit){setMessage('Connect an approved GitHub account to restore.');return}try{const parsed=parseTrackerData(JSON.parse(text));if(!parsed){setMessage('That is not a valid tracker backup.');return}if(!window.confirm('Replace all current tracker data with this backup?'))return;void update(parsed);setMessage('Backup restore saved.')}catch{setMessage('The backup text could not be parsed.')}}
-  return <div className="section"><h1>Share & backup</h1><section className="card"><h2>Export</h2><div className="actions"><button onClick={downloadJson}>Full backup (.json)</button><button onClick={downloadCsv}>Costs (.csv)</button></div></section><section className="card"><h2>Restore</h2><p>This public app reads data from the GitHub repository. Only approved editors with repository write access can change it.</p>{canEdit&&<><label>Paste backup JSON<textarea rows={10} value={text} onChange={(e)=>setText(e.target.value)} /></label><button onClick={restore} disabled={!text.trim()}>Restore backup</button></>}<p role="status">{message}</p></section></div>
+  async function restore(){if(!canEdit){setMessage('Sign in with an approved email address to restore.');return}let parsed:TrackerData|null;try{parsed=parseTrackerData(JSON.parse(text))}catch{setMessage('The backup text could not be parsed.');return}if(!parsed){setMessage('That is not a valid tracker backup.');return}if(!window.confirm('Replace all current tracker data with this backup?'))return;if(await update(parsed))setMessage('Backup restore saved.')}
+  return <div className="section"><h1>Share & backup</h1><section className="card"><h2>Export</h2><div className="actions"><button onClick={downloadJson}>Full backup (.json)</button><button onClick={downloadCsv}>Costs (.csv)</button></div></section><section className="card"><h2>Restore</h2><p>Anyone can read the shared tracker. Only approved email accounts can change it.</p>{canEdit&&<><label>Paste backup JSON<textarea rows={10} value={text} onChange={(e)=>setText(e.target.value)} /></label><button onClick={() => void restore()} disabled={!text.trim()}>Restore backup</button></>}<p role="status">{message}</p></section></div>
 }
