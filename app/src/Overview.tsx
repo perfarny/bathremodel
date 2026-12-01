@@ -61,7 +61,7 @@ export function Overview({ data, canEdit, saving, update, onNavigate, onTask }: 
   </div>
 }
 
-function BudgetPicture({ settings, totals }: { settings: ProjectSettings; totals: ReturnType<typeof totalsOf> }) {
+export function BudgetPicture({ settings, totals }: { settings: ProjectSettings; totals: ReturnType<typeof totalsOf> }) {
   const id = useId().replace(/:/g, '')
   const budget = settings.budget
   const contingency = contingencyAmount(settings)

@@ -2,12 +2,13 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import './App.css'
 import { Overview } from './Overview'
-import { costsToCsv, fmtMoney, planOrder, splitLine, totalsOf, todayISO } from './lib/tracker-calc'
+import { Costs } from './Costs'
+import { costsToCsv, planOrder, todayISO } from './lib/tracker-calc'
 import { loadSnapshot as loadGitHubSnapshot, saveSnapshot as saveGitHubSnapshot, type Snapshot as GitHubSnapshot } from './lib/github'
 import { loadShared, saveShared, supabase, type Snapshot } from './lib/supabase'
 import { parseTrackerData } from './lib/tracker-parse'
 import { safeUrl } from './lib/safe-url'
-import type { CostLine, Task, Decision, Source, TrackerData } from './lib/tracker-types'
+import type { Task, Decision, Source, TrackerData } from './lib/tracker-types'
 
 type Section = 'overview' | 'costs' | 'plan' | 'decisions' | 'sources' | 'backup'
 
@@ -173,7 +174,7 @@ export default function App() {
       {!supabase && <div className="banner">Email sign-in is not configured. GitHub token editing remains available until setup is complete. See SETUP.md.</div>}
       <main>
         {section === 'overview' && <Overview data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} onNavigate={setSection} onTask={(id) => { setTargetTask(id); setSection('plan') }} />}
-        {section === 'costs' && <Costs data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
+        {section === 'costs' && <Costs data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} />}
         {section === 'plan' && <Plan data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} targetTask={targetTask} />}
         {section === 'decisions' && <Decisions data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
         {section === 'sources' && <Sources data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
@@ -181,30 +182,6 @@ export default function App() {
       </main>
     </div>
   )
-}
-
-function Metric({ label, value }: { label: string; value: string }) {
-  return <div><span>{label}</span><strong>{value}</strong></div>
-}
-
-function Costs({ data, canEdit, update }: EditProps) {
-  const [editing, setEditing] = useState<CostLine | null>(null)
-  const totals = totalsOf(data.costs)
-  const blank: CostLine = { id: '', description: '', category: 'Other', vendor: '', estimate: null, committed: null, payments: [], cancelled: false, sourceUrl: '', sourceId: '', verification: 'unverified', notes: '' }
-  function save(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    if (!editing) return
-    const f = new FormData(e.currentTarget)
-    const num = (name: string) => String(f.get(name) ?? '').trim() === '' ? null : Number(f.get(name))
-    const line: CostLine = { ...editing, id: editing.id || newId('cost'), description: String(f.get('description')).trim(), category: String(f.get('category')).trim() || 'Other', vendor: String(f.get('vendor')).trim(), estimate: num('estimate'), committed: num('committed'), verification: String(f.get('verification')) as CostLine['verification'], cancelled: f.get('cancelled') === 'on', notes: String(f.get('notes')).trim(), sourceUrl: String(f.get('sourceUrl')).trim() }
-    void update({ ...data, costs: editing.id ? data.costs.map((x) => x.id === line.id ? line : x) : [...data.costs, line] })
-    setEditing(null)
-  }
-  return <div className="section"><div className="section-head"><h1>Costs</h1>{canEdit && <button onClick={() => setEditing(blank)}>Add cost line</button>}</div>
-    <div className="metrics card">{['paid','committedOpen','estimateOpen','projected'].map((key) => <Metric key={key} label={key === 'committedOpen' ? 'Open commitments' : key === 'estimateOpen' ? 'Open estimates' : key[0].toUpperCase()+key.slice(1)} value={fmtMoney(totals[key as keyof typeof totals] as number, data.settings.currency)} />)}</div>
-    <div className="table-wrap"><table><thead><tr><th>Item</th><th>Category</th><th>Estimate</th><th>Committed</th><th>Paid</th><th>Projected</th>{canEdit && <th><span className="sr-only">Actions</span></th>}</tr></thead><tbody>{data.costs.map((line) => { const s=splitLine(line); return <tr key={line.id}><td>{line.description}</td><td>{line.category}</td><td>{line.estimate === null ? '—' : fmtMoney(line.estimate,data.settings.currency)}</td><td>{line.committed === null ? '—' : fmtMoney(line.committed,data.settings.currency)}</td><td>{fmtMoney(s.paid,data.settings.currency)}</td><td>{fmtMoney(s.projected,data.settings.currency)}</td>{canEdit && <td><button onClick={() => setEditing(line)}>Edit</button></td>}</tr> })}</tbody></table></div>
-    {editing && <form className="card form" onSubmit={save}><h2>{editing.id ? 'Edit cost line' : 'Add cost line'}</h2><label>Description<input name="description" defaultValue={editing.description} required /></label><label>Category<input name="category" defaultValue={editing.category} /></label><label>Vendor<input name="vendor" defaultValue={editing.vendor} /></label><div className="form-grid"><label>Estimate<input name="estimate" type="number" step="0.01" defaultValue={editing.estimate ?? ''} /></label><label>Committed<input name="committed" type="number" step="0.01" defaultValue={editing.committed ?? ''} /></label></div><label>Verification<select name="verification" defaultValue={editing.verification}><option value="unverified">Unverified</option><option value="confirmed">Confirmed</option></select></label><label>Source URL<input name="sourceUrl" type="url" defaultValue={editing.sourceUrl} /></label><label>Notes<textarea name="notes" defaultValue={editing.notes} /></label><label><input name="cancelled" type="checkbox" defaultChecked={editing.cancelled} /> Cancelled</label><div className="form-actions"><button type="button" onClick={() => setEditing(null)}>Cancel</button><button type="submit">Save</button></div></form>}
-  </div>
 }
 
 type EditProps = { data: TrackerData; canEdit: boolean; update: (data: TrackerData) => Promise<boolean> }
