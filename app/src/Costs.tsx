@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent } from 'react'
+import { Modal } from './Modal'
 import { BudgetPicture } from './Overview'
 import { categorySpend, itemLink, type SpendView } from './lib/cost-view'
 import { fmtMoney, parseAmount, splitLine, stageOf, todayISO, totalsOf } from './lib/tracker-calc'
@@ -88,14 +89,6 @@ function SpendByCategory({ costs, currency }: { costs: CostLine[]; currency: str
       <table className="category-table"><caption className="sr-only">Spending by category</caption><thead><tr><th scope="col">Category</th><th scope="col">Amount</th><th scope="col">Share</th></tr></thead><tbody>{grouped.map((row, index) => <tr key={row.name}><th scope="row"><span className="category-swatch" style={{ background: colors[index] }} />{row.name}</th><td>{fmtMoney(row.amount, currency)}</td><td>{Math.round(row.amount / total * 100)}%</td></tr>)}</tbody><tfoot><tr><th scope="row">Total</th><td>{fmtMoney(total, currency)}</td><td>100%</td></tr></tfoot></table>
     </div> : <p>No amounts recorded for this view.</p>}
   </section>
-}
-
-function Modal({ title, children, onClose, busy }: { title: string; children: ReactNode; onClose: () => void; busy: boolean }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => { const dialog = ref.current; dialog?.showModal(); return () => dialog?.close() }, [])
-  return <dialog ref={ref} className="cost-dialog" aria-labelledby="cost-dialog-title" onCancel={(event) => { event.preventDefault(); if (!busy) onClose() }}>
-    <div className="section-head"><h2 id="cost-dialog-title">{title}</h2><button type="button" disabled={busy} onClick={onClose} aria-label="Close dialog">Close</button></div>{children}
-  </dialog>
 }
 
 function LineForm({ line, sources, busy, save }: { line: CostLine; sources: TrackerData['sources']; busy: boolean; save: (line: CostLine) => Promise<boolean> }) {

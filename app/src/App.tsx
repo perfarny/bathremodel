@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import './App.css'
 import { Overview } from './Overview'
 import { Costs } from './Costs'
-import { costsToCsv, planOrder, todayISO } from './lib/tracker-calc'
+import { ActionPlan } from './ActionPlan'
+import { costsToCsv, todayISO } from './lib/tracker-calc'
 import { loadSnapshot as loadGitHubSnapshot, saveSnapshot as saveGitHubSnapshot, type Snapshot as GitHubSnapshot } from './lib/github'
 import { loadShared, saveShared, supabase, type Snapshot } from './lib/supabase'
 import { parseTrackerData } from './lib/tracker-parse'
 import { safeUrl } from './lib/safe-url'
-import type { Task, Decision, Source, TrackerData } from './lib/tracker-types'
+import type { Decision, Source, TrackerData } from './lib/tracker-types'
 
 type Section = 'overview' | 'costs' | 'plan' | 'decisions' | 'sources' | 'backup'
 
@@ -175,7 +176,7 @@ export default function App() {
       <main>
         {section === 'overview' && <Overview data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} onNavigate={setSection} onTask={(id) => { setTargetTask(id); setSection('plan') }} />}
         {section === 'costs' && <Costs data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} />}
-        {section === 'plan' && <Plan data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} targetTask={targetTask} />}
+        {section === 'plan' && <ActionPlan data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} saving={saving} update={update} targetTask={targetTask} />}
         {section === 'decisions' && <Decisions data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
         {section === 'sources' && <Sources data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
         {section === 'backup' && <Backup data={data} canEdit={canEdit && (!supabase || snapshot?.revision !== null)} update={update} />}
@@ -185,26 +186,6 @@ export default function App() {
 }
 
 type EditProps = { data: TrackerData; canEdit: boolean; update: (data: TrackerData) => Promise<boolean> }
-
-function Plan({ data, canEdit, update, targetTask }: EditProps & { targetTask: string | null }) {
-  const [editing, setEditing] = useState<Task | null>(null)
-  const targetRef = useRef<HTMLTableRowElement>(null)
-  useEffect(() => {
-    if (!targetTask || !targetRef.current) return
-    targetRef.current.focus({ preventScroll: true })
-    targetRef.current.scrollIntoView({ block: 'center' })
-  }, [targetTask])
-  const blank: Task = { id: '', title: '', status: 'todo', priority: '', owner: '', due: '', dependsOn: [], blocker: '', notes: '', origin: 'user', sourceId: '' }
-  function save(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault(); if (!editing) return
-    const f = new FormData(e.currentTarget)
-    const task: Task = { ...editing, id: editing.id || newId('task'), title: String(f.get('title')).trim(), status: String(f.get('status')) as Task['status'], priority: String(f.get('priority')) as Task['priority'], owner: String(f.get('owner')).trim(), due: String(f.get('due')), blocker: String(f.get('blocker')).trim(), notes: String(f.get('notes')).trim() }
-    void update({ ...data, tasks: editing.id ? data.tasks.map((t) => t.id === task.id ? task : t) : [...data.tasks, task] }); setEditing(null)
-  }
-  return <div className="section"><div className="section-head"><h1>Action plan</h1>{canEdit && <button onClick={() => setEditing(blank)}>Add task</button>}</div><p className="hint">Prerequisites are listed first, then tasks are ordered by inherited urgency, priority and due date.</p><div className="table-wrap"><table><thead><tr><th>#</th><th>Task</th><th>Status</th><th>Priority</th><th>Owner</th><th>Due</th>{canEdit && <th><span className="sr-only">Actions</span></th>}</tr></thead><tbody>{planOrder(data.tasks).map((t,i) => <tr key={t.id} ref={targetTask === t.id ? targetRef : undefined} tabIndex={targetTask === t.id ? -1 : undefined} className={targetTask === t.id ? 'target-task' : undefined}><td>{i+1}</td><td><strong>{t.title}</strong>{t.notes && <small>{t.notes}</small>}</td><td>{t.status}</td><td>{t.priority || '—'}</td><td>{t.owner || 'Unassigned'}</td><td>{t.due || '—'}</td>{canEdit && <td><button onClick={() => setEditing(t)}>Edit</button></td>}</tr>)}</tbody></table></div>
-  {editing && <form className="card form" onSubmit={save}><h2>{editing.id ? 'Edit task' : 'Add task'}</h2><label>Title<input name="title" defaultValue={editing.title} required /></label><div className="form-grid"><label>Status<select name="status" defaultValue={editing.status}>{['suggested','todo','in-progress','blocked','done'].map((x)=><option key={x}>{x}</option>)}</select></label><label>Priority<select name="priority" defaultValue={editing.priority}><option value="">None</option><option>high</option><option>medium</option><option>low</option></select></label></div><div className="form-grid"><label>Owner<input name="owner" defaultValue={editing.owner} /></label><label>Due date<input name="due" type="date" defaultValue={editing.due} /></label></div><label>Outside blocker<input name="blocker" defaultValue={editing.blocker} /></label><label>Notes<textarea name="notes" defaultValue={editing.notes} /></label><div className="form-actions"><button type="button" onClick={() => setEditing(null)}>Cancel</button><button type="submit">Save</button></div></form>}
-  </div>
-}
 
 function Decisions({ data, canEdit, update }: EditProps) {
   const [editing, setEditing] = useState<Decision | null>(null)
