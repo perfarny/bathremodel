@@ -34,15 +34,32 @@ describe('decision helper', () => {
     expect(parseDecisionDraft('ask', ' Verify the measurements first. ')).toEqual({ mode: 'ask', answer: 'Verify the measurements first.' })
   })
 
-  it('rejects malformed, oversized, duplicate and invalid shopping results instead of silently importing partial lists', () => {
+  it('rejects malformed, duplicate and invalid shopping results instead of silently importing partial lists', () => {
     expect(() => parseDecisionDraft('shopping', 'Not JSON')).toThrow('Could not read the JSON')
-    expect(() => parseDecisionDraft('shopping', 'a'.repeat(30001))).toThrow('30,000')
     expect(() => parseDecisionDraft('shopping', shopping([item, { ...item, item: ' waterproof  board ' }]))).toThrow('duplicate')
     expect(() => parseDecisionDraft('shopping', shopping([{ ...item, quantity: 0 }]))).toThrow('positive')
     expect(() => parseDecisionDraft('shopping', shopping([{ ...item, estUnitPrice: -1 }]))).toThrow('non-negative')
     expect(() => parseDecisionDraft('shopping', shopping([{ ...item, category: 'Imaginary category' }]))).toThrow('Unknown category')
     expect(() => parseDecisionDraft('shopping', shopping([item, { item: 'Missing required fields' }]))).toThrow()
     expect(parseDecisionDraft('shopping', shopping([{ ...item, quantity: null, estUnitPrice: null }]))).toMatchObject({ items: [{ quantity: null, estUnitPrice: null }] })
+  })
+
+  it('accepts long responses and long shopping notes without truncating them', () => {
+    const note = 'a'.repeat(31000)
+    const summary = 'b'.repeat(5000)
+    const draft = parseDecisionDraft('shopping', JSON.stringify({ summary, items: [{ ...item, note }] }))
+    expect(draft).toMatchObject({ summary, items: [{ note }] })
+    expect(parseDecisionDraft('ask', note)).toEqual({ mode: 'ask', answer: note })
+  })
+
+  it('imports optional product URLs and rejects unsafe ones', () => {
+    const productUrl = 'https://www.lowes.com/pd/example/123'
+    const draft = parseDecisionDraft('shopping', shopping([{ ...item, productUrl }]))
+    expect(draft).toMatchObject({ items: [{ productUrl }] })
+    if (draft.mode !== 'shopping') throw new Error('Expected shopping draft')
+    expect(shoppingCost(draft.items[0], 3, 12.25, draft.items[0].productUrl ?? '', 'lowes', decision).sourceUrl).toBe(productUrl)
+    expect(parseDecisionDraft('shopping', shopping([item]))).toMatchObject({ items: [{ productUrl: '' }] })
+    expect(() => parseDecisionDraft('shopping', shopping([{ ...item, productUrl: 'javascript:alert(1)' }]))).toThrow('Product links')
   })
 
   it('creates only unverified estimates and keeps missing quantities/prices unknown', () => {

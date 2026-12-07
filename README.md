@@ -21,7 +21,8 @@ back, and review it before saving. There is no automatic AI request or API key.
 Comparisons and answers remain labeled unverified; shopping items are added to
 Costs only when selected, as estimates (never purchases or payments). Unknown
 quantities or prices keep the estimate blank. Store searches are not verified
-product pages.
+product pages. Shopping JSON may include an optional `productUrl` for each
+item; review these links before saving.
 
 The Sources & notes tab has been removed. Historical source records are retained
 for existing cost links, decision references, and complete JSON backups.
