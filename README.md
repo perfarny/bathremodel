@@ -22,7 +22,8 @@ Comparisons and answers remain labeled unverified; shopping items are added to
 Costs only when selected, as estimates (never purchases or payments). Unknown
 quantities or prices keep the estimate blank. Store searches are not verified
 product pages. Shopping JSON may include an optional `productUrl` for each
-item; review these links before saving.
+item. A single labeled product URL or search link in an item note is also
+prefilled for review; check links before saving.
 
 The Sources & notes tab has been removed. Historical source records are retained
 for existing cost links, decision references, and complete JSON backups.

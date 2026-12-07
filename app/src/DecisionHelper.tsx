@@ -110,7 +110,7 @@ function ShoppingReview({ draft, data, decision, canEdit, saving, store, update,
       return <article className="card shopping-item" key={index}>
         <label className="checkbox-label"><input type="checkbox" name="picked" value={index} disabled={!canEdit || duplicate} /><strong>{item.item}</strong></label>
         <p className="hint">{item.category}{duplicate && ' · Already in Costs'}</p>{item.note && <p>{item.note}</p>}
-        <div className="helper-actions"><a href={storeSearch(item, store)} target="_blank" rel="noreferrer">Search {store === 'lowes' ? "Lowe's" : 'Home Depot'}</a>{store === 'either' && <a href={storeSearch(item, 'lowes')} target="_blank" rel="noreferrer">Search Lowe's</a>}</div>
+        <div className="helper-actions">{item.productUrl && <a href={item.productUrl} target="_blank" rel="noreferrer">Review supplied link</a>}<a href={storeSearch(item, store)} target="_blank" rel="noreferrer">Search {store === 'lowes' ? "Lowe's" : 'Home Depot'}</a>{store === 'either' && <a href={storeSearch(item, 'lowes')} target="_blank" rel="noreferrer">Search Lowe's</a>}</div>
         {canEdit && !duplicate && <><div className="form-grid"><label>Quantity{item.unit && ` (${item.unit})`}<input name={`quantity-${index}`} inputMode="decimal" defaultValue={item.quantity ?? ''} placeholder="Unknown" /></label><label>Est. unit price ({data.settings.currency})<input name={`price-${index}`} inputMode="decimal" defaultValue={item.estUnitPrice ?? ''} placeholder="Unknown" /></label></div><label>Product URL (optional)<input name={`url-${index}`} type="url" defaultValue={item.productUrl ?? ''} placeholder="Paste a verified product link, or leave blank for store search" /></label></>}
       </article>
     })}

@@ -62,6 +62,18 @@ describe('decision helper', () => {
     expect(() => parseDecisionDraft('shopping', shopping([{ ...item, productUrl: 'javascript:alert(1)' }]))).toThrow('Product links')
   })
 
+  it('prefills a single labeled link from notes and keeps explicit URLs authoritative', () => {
+    const productUrl = 'https://www.lowes.com/pd/example/123'
+    const parsed = (note: string, extra = {}) => parseDecisionDraft('shopping', shopping([{ ...item, note, ...extra }]))
+    expect(parsed(`Only if approved. Product URL: ${productUrl}`)).toMatchObject({ items: [{ productUrl }] })
+    expect(parsed('Search link: https://www.lowes.com/search?searchTerm=SD9112')).toMatchObject({ items: [{ productUrl: 'https://www.lowes.com/search?searchTerm=SD9112' }] })
+    expect(parsed(`This is a search, not a confirmed product page: ${productUrl}`)).toMatchObject({ items: [{ productUrl }] })
+    expect(parsed(`Product URL: ${productUrl}.`, { productUrl: 'https://example.com/selected' })).toMatchObject({ items: [{ productUrl: 'https://example.com/selected' }] })
+    expect(parsed(`Product URL: ${productUrl} Search link: https://example.com/search`)).toMatchObject({ items: [{ productUrl: '' }] })
+    expect(parsed(`See ${productUrl}`)).toMatchObject({ items: [{ productUrl: '' }] })
+    expect(parsed('Product URL: javascript:alert(1)')).toMatchObject({ items: [{ productUrl: '' }] })
+  })
+
   it('creates only unverified estimates and keeps missing quantities/prices unknown', () => {
     const cost = shoppingCost(item, 3, 12.25, '', 'either', decision)
     expect(cost).toMatchObject({ description: 'Waterproof board (3 sheets)', estimate: 36.75, committed: null, payments: [], verification: 'unverified', vendor: '' })

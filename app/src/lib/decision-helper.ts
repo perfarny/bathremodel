@@ -70,6 +70,12 @@ function nullableNumber(value: unknown, label: string, positive: boolean): numbe
   return value
 }
 
+function labeledNoteUrl(note: string): string {
+  const links = [...note.matchAll(/\b(?:product url|product page|search link):\s*(https?:\/\/[^\s<>"']+)/gi)]
+  if (links.length !== 1) return ''
+  return httpUrl(links[0][1].replace(/[.,;]+$/, '')) ?? ''
+}
+
 export function parseDecisionDraft(mode: HelperMode, answer: string): DecisionDraft {
   if (!answer.trim()) throw new Error('Paste a response first.')
   if (mode === 'ask') return { mode, answer: answer.trim() }
@@ -94,9 +100,10 @@ export function parseDecisionDraft(mode: HelperMode, answer: string): DecisionDr
     const item = object(value)
     const category = text(item.category, 'Category')
     if (!COST_CATEGORIES.includes(category)) throw new Error(`Unknown category "${category}". Use a category from the prompt.`)
-    const productUrl = item.productUrl === undefined || item.productUrl === null ? '' : text(item.productUrl, 'Product URL', true)
+    const note = text(item.note, 'Item note', true)
+    const productUrl = (item.productUrl === undefined || item.productUrl === null ? '' : text(item.productUrl, 'Product URL', true)) || labeledNoteUrl(note)
     if (productUrl && !httpUrl(productUrl)) throw new Error('Product links must start with http:// or https://.')
-    return { item: text(item.item, 'Item'), search: text(item.search, 'Search phrase', true), quantity: nullableNumber(item.quantity, 'Quantity', true), unit: text(item.unit, 'Unit', true), category, estUnitPrice: nullableNumber(item.estUnitPrice, 'Unit price', false), note: text(item.note, 'Item note', true), productUrl }
+    return { item: text(item.item, 'Item'), search: text(item.search, 'Search phrase', true), quantity: nullableNumber(item.quantity, 'Quantity', true), unit: text(item.unit, 'Unit', true), category, estUnitPrice: nullableNumber(item.estUnitPrice, 'Unit price', false), note, productUrl }
   })
   if (new Set(items.map((item) => item.item.replace(/\s+/g, ' ').toLowerCase())).size !== items.length) throw new Error('The response contains duplicate shopping items. Ask your AI to combine them.')
   return { mode, summary, items }
