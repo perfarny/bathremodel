@@ -73,7 +73,7 @@ export function Costs({ data, canEdit, saving, update }: Props) {
 }
 
 function SpendByCategory({ costs, currency }: { costs: CostLine[]; currency: string }) {
-  const [view, setView] = useState<SpendView>('paid')
+  const [view, setView] = useState<SpendView>('projected')
   const all = categorySpend(costs, view)
   const grouped = all.length > 8 ? [...all.slice(0, 7), { name: 'Remaining categories', amount: all.slice(7).reduce((sum, row) => sum + row.amount, 0) }] : all
   const total = grouped.reduce((sum, row) => sum + row.amount, 0)

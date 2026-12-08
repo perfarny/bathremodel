@@ -7,6 +7,8 @@ The Costs tab includes category spending views, category/stage/search filters,
 item links, budget editing, and payment management. Historical shopping-list
 links are preserved (some lead to category pages); missing product URLs are
 shown as missing rather than guessed. Receipt-image import is not enabled.
+The category spending view opens on Projected, with Paid and Paid + owed
+available as alternatives.
 
 The Action plan includes ready/blocked/completed views, search and owner filters,
 linked prerequisites, quick start/complete/reopen actions, and task editing with
