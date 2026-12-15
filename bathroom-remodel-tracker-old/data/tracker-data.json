@@ -1049,9 +1049,9 @@
     },
     {
       "id": "cost-51",
-      "description": "3/4-in PEX sleeve",
+      "description": "3/4-in PEX-A sleeve/ring (25-pack)",
       "category": "Plumbing",
-      "vendor": "Lowe's",
+      "vendor": "Home Depot",
       "estimate": null,
       "committed": 10.98,
       "payments": [
@@ -1061,7 +1061,7 @@
           "amount": 10.98,
           "method": "VISA",
           "receiptUrl": "",
-          "note": "Lowe's receipt 8408"
+          "note": "Home Depot purchase on Dec 6, 2026"
         }
       ],
       "cancelled": false,
@@ -1072,9 +1072,9 @@
     },
     {
       "id": "cost-52",
-      "description": "3/4-in PEX bend support with bracket",
+      "description": "3/4-in PEX bend support with bracket (4)",
       "category": "Plumbing",
-      "vendor": "Lowe's",
+      "vendor": "Home Depot",
       "estimate": null,
       "committed": 17.84,
       "payments": [
@@ -1084,7 +1084,7 @@
           "amount": 17.84,
           "method": "VISA",
           "receiptUrl": "",
-          "note": "Lowe's receipt 8408"
+          "note": "Home Depot purchase on Dec 6, 2026; 4 at $4.46"
         }
       ],
       "cancelled": false,
@@ -1095,9 +1095,9 @@
     },
     {
       "id": "cost-53",
-      "description": "Sales tax - Lowe's PEX sleeve and bend support",
+      "description": "Sales tax - Home Depot PEX sleeve and bend supports",
       "category": "Permits & fees",
-      "vendor": "Lowe's",
+      "vendor": "Home Depot",
       "estimate": null,
       "committed": 3.04,
       "payments": [
@@ -1107,7 +1107,7 @@
           "amount": 3.04,
           "method": "VISA",
           "receiptUrl": "",
-          "note": "Tax on Lowe's receipt 8408"
+          "note": "Tax on Home Depot purchase on Dec 6, 2026"
         }
       ],
       "cancelled": false,
@@ -1708,13 +1708,13 @@
     },
     {
       "id": "source-27",
-      "title": "Lowe's receipt 8408: PEX sleeve and bend support",
+      "title": "Home Depot receipt: PEX-A sleeves and bend supports",
       "type": "Receipt",
       "url": "",
       "date": "2026-12-06",
       "verification": "confirmed",
-      "contentStatus": "Receipt photo added Dec 15, 2026",
-      "excerpt": "670750841545 3/4-in PEX sleeve $10.98\n670750437397 3/4-in PEX bend support with bracket $17.84\nSubtotal $28.82\nTax $3.04\nTotal $31.86\nPayment: VISA",
+      "contentStatus": "Transcribed from receipt photo on Dec 15, 2026; image not saved",
+      "excerpt": "670750841545 3/4-in PEX-A sleeve/ring (25-pack) $10.98\n670750437397 3/4-in PEX bend support with bracket, 4 @ $4.46 = $17.84\nSubtotal $28.82\nTax $3.04\nTotal $31.86\nPayment: VISA",
       "notes": "Card number and transaction details omitted.",
       "addedOn": "2026-12-15"
     }
