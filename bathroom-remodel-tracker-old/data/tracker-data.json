@@ -724,6 +724,397 @@
       "sourceId": "source-22",
       "verification": "unverified",
       "notes": "5 sheets x $23.88 (model 14302111708). Quantity is an estimate: 3 walls (82 + 82 + 86 in) x 94 in ceiling = about 163 sq ft, minus the KERDI-BOARD shower walls (48 + 36 in x 80 in, about 47 sq ft) = about 117 sq ft; 4 sheets plus 1 for waste and the strips above the shower. Buy 6 if the shower walls are not on these 3 walls. Door or window openings would reduce it."
+    },
+    {
+      "id": "cost-37",
+      "description": "3/4-in PEX 90-degree SharkBite elbow (2)",
+      "category": "Plumbing",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 27.96,
+      "payments": [
+        {
+          "id": "payment-37",
+          "date": "2026-12-06",
+          "amount": 27.96,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 92419; 2 at $13.98"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-23",
+      "verification": "confirmed",
+      "notes": "SKU 5233309."
+    },
+    {
+      "id": "cost-38",
+      "description": "3/4-in PEX sleeve (25-count)",
+      "category": "Plumbing",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 10.98,
+      "payments": [
+        {
+          "id": "payment-38",
+          "date": "2026-12-06",
+          "amount": 10.98,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 92419"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-23",
+      "verification": "confirmed",
+      "notes": "SKU 3311555."
+    },
+    {
+      "id": "cost-39",
+      "description": "Sales tax - Lowe's PEX fittings and sleeves",
+      "category": "Permits & fees",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 4.11,
+      "payments": [
+        {
+          "id": "payment-39",
+          "date": "2026-12-06",
+          "amount": 4.11,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Tax on Lowe's receipt 92419"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-23",
+      "verification": "confirmed",
+      "notes": ""
+    },
+    {
+      "id": "cost-40",
+      "description": "3/4-in C-style copper fitting",
+      "category": "Plumbing",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 20.48,
+      "payments": [
+        {
+          "id": "payment-40",
+          "date": "2026-11-24",
+          "amount": 20.48,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 39353"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-24",
+      "verification": "confirmed",
+      "notes": "SKU 5730761."
+    },
+    {
+      "id": "cost-41",
+      "description": "3/4-in SharkBite copper PEX cap (2)",
+      "category": "Plumbing",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 21.96,
+      "payments": [
+        {
+          "id": "payment-41",
+          "date": "2026-11-24",
+          "amount": 21.96,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 39353; 2 at $10.98"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-24",
+      "verification": "confirmed",
+      "notes": "SKU 5233337."
+    },
+    {
+      "id": "cost-42",
+      "description": "36-in wrecking bar",
+      "category": "Tools",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 30.98,
+      "payments": [
+        {
+          "id": "payment-42",
+          "date": "2026-11-24",
+          "amount": 30.98,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 39353"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-24",
+      "verification": "confirmed",
+      "notes": "SKU 6310942."
+    },
+    {
+      "id": "cost-43",
+      "description": "Sales tax - Lowe's copper fitting, caps and wrecking bar",
+      "category": "Permits & fees",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 7.75,
+      "payments": [
+        {
+          "id": "payment-43",
+          "date": "2026-11-24",
+          "amount": 7.75,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Tax on Lowe's receipt 39353"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-24",
+      "verification": "confirmed",
+      "notes": ""
+    },
+    {
+      "id": "cost-44",
+      "description": "1/2-in C-style copper fitting",
+      "category": "Plumbing",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 19.98,
+      "payments": [
+        {
+          "id": "payment-44",
+          "date": "2026-11-24",
+          "amount": 19.98,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 34608"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-25",
+      "verification": "confirmed",
+      "notes": "SKU 5730760."
+    },
+    {
+      "id": "cost-45",
+      "description": "4-in-1 fitting bush",
+      "category": "Plumbing",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 12.98,
+      "payments": [
+        {
+          "id": "payment-45",
+          "date": "2026-11-24",
+          "amount": 12.98,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 34608"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-25",
+      "verification": "confirmed",
+      "notes": "SKU 36172."
+    },
+    {
+      "id": "cost-46",
+      "description": "3-pack professional grout sponge",
+      "category": "Tile & surfaces",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 7.99,
+      "payments": [
+        {
+          "id": "payment-46",
+          "date": "2026-11-24",
+          "amount": 7.99,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 34608"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-25",
+      "verification": "confirmed",
+      "notes": "SKU 516788."
+    },
+    {
+      "id": "cost-47",
+      "description": "Sales tax - Lowe's copper fitting, fitting bush and grout sponges",
+      "category": "Permits & fees",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 4.32,
+      "payments": [
+        {
+          "id": "payment-47",
+          "date": "2026-11-24",
+          "amount": 4.32,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Tax on Lowe's receipt 34608"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-25",
+      "verification": "confirmed",
+      "notes": ""
+    },
+    {
+      "id": "cost-48",
+      "description": "3/4-in x 3/4-in x 1/2-in SharkBite fitting",
+      "category": "Plumbing",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 17.98,
+      "payments": [
+        {
+          "id": "payment-48",
+          "date": "2026-12-06",
+          "amount": 17.98,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 51926"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-26",
+      "verification": "confirmed",
+      "notes": "Receipt line SKU 523330. Exact fitting description is partially obscured; it appears to be a 3/4-in x 3/4-in x 1/2-in SharkBite fitting."
+    },
+    {
+      "id": "cost-49",
+      "description": "Sales tax - Lowe's SharkBite fitting",
+      "category": "Permits & fees",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 1.9,
+      "payments": [
+        {
+          "id": "payment-49",
+          "date": "2026-12-06",
+          "amount": 1.9,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Tax on Lowe's receipt 51926"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-26",
+      "verification": "confirmed",
+      "notes": ""
+    },
+    {
+      "id": "cost-50",
+      "description": "Lowe's round-up donation",
+      "category": "Other",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 0.12,
+      "payments": [
+        {
+          "id": "payment-50",
+          "date": "2026-12-06",
+          "amount": 0.12,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Round-up donation on Lowe's receipt 51926"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-26",
+      "verification": "confirmed",
+      "notes": "Charitable round-up, not a remodel purchase."
+    },
+    {
+      "id": "cost-51",
+      "description": "3/4-in PEX sleeve",
+      "category": "Plumbing",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 10.98,
+      "payments": [
+        {
+          "id": "payment-51",
+          "date": "2026-12-06",
+          "amount": 10.98,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 8408"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-27",
+      "verification": "confirmed",
+      "notes": "UPC 670750841545."
+    },
+    {
+      "id": "cost-52",
+      "description": "3/4-in PEX bend support with bracket",
+      "category": "Plumbing",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 17.84,
+      "payments": [
+        {
+          "id": "payment-52",
+          "date": "2026-12-06",
+          "amount": 17.84,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Lowe's receipt 8408"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-27",
+      "verification": "confirmed",
+      "notes": "UPC 670750437397."
+    },
+    {
+      "id": "cost-53",
+      "description": "Sales tax - Lowe's PEX sleeve and bend support",
+      "category": "Permits & fees",
+      "vendor": "Lowe's",
+      "estimate": null,
+      "committed": 3.04,
+      "payments": [
+        {
+          "id": "payment-53",
+          "date": "2026-12-06",
+          "amount": 3.04,
+          "method": "VISA",
+          "receiptUrl": "",
+          "note": "Tax on Lowe's receipt 8408"
+        }
+      ],
+      "cancelled": false,
+      "sourceUrl": "",
+      "sourceId": "source-27",
+      "verification": "confirmed",
+      "notes": ""
     }
   ],
   "tasks": [
@@ -1266,6 +1657,66 @@
       "excerpt": "USG Sheetrock UltraLight Mold Tough 1/2 in. x 4 ft. x 8 ft., model 14302111708, $23.88 per sheet (32 sq ft). USG says it is not suitable as a tile substrate in showers or other areas with direct water exposure (KERDI-BOARD covers the shower).",
       "notes": "Per asked on Nov 30, 2026 for moisture-resistant drywall where there is no KERDI-BOARD, on the same 3 walls as the insulation.",
       "addedOn": "2026-11-30"
+    },
+    {
+      "id": "source-23",
+      "title": "Lowe's receipt 92419: PEX elbows and sleeves",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-12-06",
+      "verification": "confirmed",
+      "contentStatus": "Receipt photo added Dec 15, 2026",
+      "excerpt": "5233309 3/4-in SharkBite 90-degree elbow, 2 @ $13.98 = $27.96\n3311555 3/4-in PEX sleeve, 25-count = $10.98\nSubtotal $38.94\nTax $4.11\nTotal $43.05\nPayment: VISA",
+      "notes": "Card number and transaction details omitted.",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "source-24",
+      "title": "Lowe's receipt 39353: copper fitting, caps and wrecking bar",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-11-24",
+      "verification": "confirmed",
+      "contentStatus": "Receipt photo added Dec 15, 2026",
+      "excerpt": "5730761 3/4-in C-style copper fitting $20.48\n5233337 3/4-in SharkBite cap, 2 @ $10.98 = $21.96\n6310942 36-in wrecking bar $30.98\nSubtotal $73.42\nTax $7.75\nTotal $81.17\nPayment: VISA",
+      "notes": "Card number and transaction details omitted.",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "source-25",
+      "title": "Lowe's receipt 34608: copper fitting, fitting bush and grout sponges",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-11-24",
+      "verification": "confirmed",
+      "contentStatus": "Receipt photo added Dec 15, 2026",
+      "excerpt": "5730760 1/2-in C-style copper fitting $19.98\n36172 4-in-1 fitting bush $12.98\n516788 3-pack professional grout sponge $7.99\nSubtotal $40.95\nTax $4.32\nTotal $45.27\nPayment: VISA",
+      "notes": "Card number and transaction details omitted.",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "source-26",
+      "title": "Lowe's receipt 51926: SharkBite fitting",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-12-06",
+      "verification": "confirmed",
+      "contentStatus": "Receipt photo added Dec 15, 2026",
+      "excerpt": "523330 3/4-in x 3/4-in x 1/2-in SharkBite fitting $17.98\nRound-up donation $0.12\nSubtotal $18.10\nTax $1.90\nTotal $20.00\nPayment: VISA",
+      "notes": "Card number and transaction details omitted. The exact fitting description is partly obscured on the receipt.",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "source-27",
+      "title": "Lowe's receipt 8408: PEX sleeve and bend support",
+      "type": "Receipt",
+      "url": "",
+      "date": "2026-12-06",
+      "verification": "confirmed",
+      "contentStatus": "Receipt photo added Dec 15, 2026",
+      "excerpt": "670750841545 3/4-in PEX sleeve $10.98\n670750437397 3/4-in PEX bend support with bracket $17.84\nSubtotal $28.82\nTax $3.04\nTotal $31.86\nPayment: VISA",
+      "notes": "Card number and transaction details omitted.",
+      "addedOn": "2026-12-15"
     }
   ]
 }

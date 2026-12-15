@@ -9,15 +9,15 @@ if (!data) throw new Error('The project backup did not validate')
 
 describe('migration data', () => {
   it('preserves every record and payment', () => {
-    expect([data.costs.length, data.costs.flatMap((c) => c.payments).length, data.tasks.length, data.decisions.length, data.sources.length]).toEqual([36, 22, 16, 10, 12])
+    expect([data.costs.length, data.costs.flatMap((c) => c.payments).length, data.tasks.length, data.decisions.length, data.sources.length]).toEqual([53, 39, 16, 10, 17])
   })
 
   it('preserves the budget and independent money stages', () => {
     const totals = totalsOf(data.costs)
-    expect(totals.paid).toBeCloseTo(2828.13, 2)
+    expect(totals.paid).toBeCloseTo(3049.48, 2)
     expect(totals.committedOpen).toBeCloseTo(0, 2)
     expect(totals.estimateOpen).toBeCloseTo(1680.88, 2)
-    expect(totals.projected).toBeCloseTo(4509.01, 2)
+    expect(totals.projected).toBeCloseTo(4730.36, 2)
     expect(data.settings.budget).toBe(10000)
     expect(contingencyAmount(data.settings)).toBe(1500)
   })

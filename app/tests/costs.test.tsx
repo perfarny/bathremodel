@@ -18,7 +18,7 @@ describe('costs view', () => {
     expect(categorySpend(lines, 'paid')).toEqual([{ name: 'A', amount: 25 }, { name: 'B', amount: 25 }])
     expect(categorySpend(lines, 'owed')).toEqual([{ name: 'A', amount: 80 }, { name: 'B', amount: 25 }])
     expect(categorySpend(lines, 'projected')).toEqual([{ name: 'A', amount: 80 }, { name: 'B', amount: 25 }])
-    expect(categorySpend(data.costs, 'paid').reduce((sum, row) => sum + row.amount, 0)).toBeCloseTo(2828.13)
+    expect(categorySpend(data.costs, 'paid').reduce((sum, row) => sum + row.amount, 0)).toBeCloseTo(3049.48)
   })
 
   it('preserves historical URLs, distinguishes browse pages, and rejects unsafe links', () => {
