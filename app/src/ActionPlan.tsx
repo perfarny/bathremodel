@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Modal } from './Modal'
-import { matchesPlanView, planViews, type PlanView } from './lib/plan-view'
+import { matchesPlanView, planViews, removeTask, type PlanView } from './lib/plan-view'
 import { blockersOf, dependents, fmtDate, isBlocked, isOverdue, planOrder, todayISO } from './lib/tracker-calc'
 import type { Task, TrackerData } from './lib/tracker-types'
 
@@ -38,6 +38,15 @@ export function ActionPlan({ data, canEdit, saving, update, targetTask }: Props)
     if (status === 'done' && isBlocked(task, data.tasks) && !window.confirm('This task still has blockers. Mark it done anyway?')) return
     if (!await saveTask({ ...task, status })) setNotice('Status was not saved. Check the error above and try again.')
   }
+  async function deleteTask(task: Task) {
+    const directDependents = data.tasks.filter((candidate) => candidate.dependsOn.includes(task.id)).length
+    const dependencyNote = directDependents
+      ? ` ${directDependents} dependent task${directDependents === 1 ? '' : 's'} will no longer list it as a prerequisite.`
+      : ''
+    if (!window.confirm(`Delete "${task.title}"? This cannot be undone.${dependencyNote}`)) return
+    if (await update({ ...data, tasks: removeTask(data.tasks, task.id) })) setNotice(`Deleted: ${task.title}`)
+    else setNotice('Task was not deleted. Check the error above and try again.')
+  }
   return <div className="section plan-page">
     <div className="section-head"><div><h1>Action plan</h1><p className="hint plan-subtitle">A clear next step, with prerequisites kept in order.</p></div>{canEdit && <button className="primary-button" disabled={saving} onClick={() => setEditing({ id: '', title: '', status: 'todo', priority: '', owner: '', due: '', dependsOn: [], blocker: '', notes: '', origin: 'user', sourceId: '' })}>+ Add task</button>}</div>
     <section className="card plan-summary" aria-label="Plan progress"><div><strong>{done} of {data.tasks.length} complete</strong><progress value={done} max={data.tasks.length || 1} aria-label="Tasks complete" /></div><div><strong>{data.tasks.filter((task) => matchesPlanView(task, data.tasks, 'Ready to work')).length}</strong><span>Ready to work</span></div><div><strong>{data.tasks.filter((task) => isBlocked(task, data.tasks)).length}</strong><span>Blocked</span></div><div><strong>{data.tasks.filter((task) => isOverdue(task, today)).length}</strong><span>Overdue</span></div></section>
@@ -55,7 +64,7 @@ export function ActionPlan({ data, canEdit, saving, update, targetTask }: Props)
           {(waitingOn.length > 0 || outside || task.status === 'blocked') && <div className="plan-blockers"><strong>Waiting on</strong>{waitingOn.map((prerequisite) => <button key={prerequisite.id} className="link-button" onClick={() => setFocused(prerequisite.id)}>{prerequisite.title}</button>)}{outside && <span>{outside}</span>}{!waitingOn.length && !outside && <span>Marked blocked; edit the task to add details.</span>}</div>}
           {task.notes && <details className="plan-notes"><summary>Notes</summary><p>{task.notes}</p></details>}
         </div>
-        {canEdit && <div className="plan-task-actions">{task.status === 'done' ? <button disabled={saving} onClick={() => void changeStatus(task, 'todo')}>Reopen</button> : task.status === 'suggested' ? <button disabled={saving} onClick={() => void changeStatus(task, 'todo')}>Accept task</button> : <>{!blocked && task.status !== 'in-progress' && <button disabled={saving} onClick={() => void changeStatus(task, 'in-progress')}>Start</button>}<button disabled={saving} onClick={() => void changeStatus(task, 'done')}>Mark done</button></>}<button disabled={saving} aria-label={`Edit ${task.title}`} onClick={() => setEditing(task)}>Edit</button></div>}
+        {canEdit && <div className="plan-task-actions">{task.status === 'done' ? <button disabled={saving} onClick={() => void changeStatus(task, 'todo')}>Reopen</button> : task.status === 'suggested' ? <button disabled={saving} onClick={() => void changeStatus(task, 'todo')}>Accept task</button> : <>{!blocked && task.status !== 'in-progress' && <button disabled={saving} onClick={() => void changeStatus(task, 'in-progress')}>Start</button>}<button disabled={saving} onClick={() => void changeStatus(task, 'done')}>Mark done</button></>}<button disabled={saving} aria-label={`Edit ${task.title}`} onClick={() => setEditing(task)}>Edit</button><button disabled={saving} aria-label={`Delete ${task.title}`} onClick={() => void deleteTask(task)}>Delete</button></div>}
       </li>
     })}</ol>
     {!rows.length && <div className="card"><h2>No tasks in this view</h2><p className="hint">Try a different view, owner or search.</p><button onClick={() => { setView('All'); setOwner(''); setSearch(''); setFocused(null) }}>Show all tasks</button></div>}

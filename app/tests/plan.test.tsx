@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { ActionPlan } from '../src/ActionPlan'
-import { matchesPlanView } from '../src/lib/plan-view'
+import { matchesPlanView, removeTask } from '../src/lib/plan-view'
 import { seedData, type Task } from '../src/lib/tracker-types'
 
 const task = (id: string, extra: Partial<Task> = {}): Task => ({
@@ -45,5 +45,22 @@ describe('action plan', () => {
     const markup = renderToStaticMarkup(<ActionPlan data={{ ...seedData(), tasks }} canEdit={false} saving={false} update={vi.fn()} targetTask="Finished" />)
     expect(markup).toContain('<h2>Finished</h2>')
     expect(markup).toContain('target-task')
+  })
+
+  it('lets editors delete tasks and removes deleted tasks from prerequisite lists', () => {
+    const withDependents = [
+      task('Prerequisite'),
+      task('Direct dependent', { dependsOn: ['Prerequisite'] }),
+      task('Unrelated'),
+    ]
+    const removed = removeTask(withDependents, 'Prerequisite')
+    expect(removed.map((entry) => entry.id)).toEqual(['Direct dependent', 'Unrelated'])
+    expect(removed[0].dependsOn).toEqual([])
+    expect(withDependents[1].dependsOn).toEqual(['Prerequisite'])
+
+    const editorMarkup = renderToStaticMarkup(<ActionPlan data={{ ...seedData(), tasks }} canEdit saving={false} update={vi.fn()} targetTask={null} />)
+    const visitorMarkup = renderToStaticMarkup(<ActionPlan data={{ ...seedData(), tasks }} canEdit={false} saving={false} update={vi.fn()} targetTask={null} />)
+    expect(editorMarkup).toContain('aria-label="Delete Electrical"')
+    expect(visitorMarkup).not.toContain('aria-label="Delete Electrical"')
   })
 })

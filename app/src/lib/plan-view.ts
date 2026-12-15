@@ -12,3 +12,11 @@ export function matchesPlanView(task: Task, tasks: Task[], view: PlanView): bool
   const open = task.status !== 'done' && task.status !== 'suggested'
   return open && (view === 'Open' || !isBlocked(task, tasks))
 }
+
+export function removeTask(tasks: Task[], id: string): Task[] {
+  return tasks
+    .filter((task) => task.id !== id)
+    .map((task) => task.dependsOn.includes(id)
+      ? { ...task, dependsOn: task.dependsOn.filter((dependency) => dependency !== id) }
+      : task)
+}
